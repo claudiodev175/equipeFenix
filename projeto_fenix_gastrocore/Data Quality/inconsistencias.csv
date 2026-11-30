@@ -1,0 +1,95 @@
+﻿regra,severidade,tabela,coluna,linha_csv,valor,detalhe
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,2.0,IND-01,processamento_proteinas.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,3.0,IND-01,processamento_proteinas.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,4.0,HOSP-02,processamento_proteinas.unidade_codigo='HOSP-02' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,5.0,ESC-03,processamento_proteinas.unidade_codigo='ESC-03' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,6.0,IND-01,processamento_proteinas.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,7.0,IND-01,processamento_proteinas.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,8.0,HOSP-02,processamento_proteinas.unidade_codigo='HOSP-02' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,9.0,ESC-03,processamento_proteinas.unidade_codigo='ESC-03' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,10.0,IND-01,processamento_proteinas.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,11.0,HOSP-02,processamento_proteinas.unidade_codigo='HOSP-02' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,12.0,IND-01,processamento_proteinas.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,13.0,ESC-03,processamento_proteinas.unidade_codigo='ESC-03' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,14.0,HOSP-02,processamento_proteinas.unidade_codigo='HOSP-02' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,15.0,IND-01,processamento_proteinas.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,16.0,ESC-03,processamento_proteinas.unidade_codigo='ESC-03' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,17.0,IND-01,processamento_proteinas.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,18.0,HOSP-02,processamento_proteinas.unidade_codigo='HOSP-02' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,processamento_proteinas,unidade_codigo,19.0,IND-01,processamento_proteinas.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,2.0,IND-01,requisicoes_compras.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,3.0,IND-01,requisicoes_compras.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,4.0,IND-01,requisicoes_compras.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,5.0,HOSP-02,requisicoes_compras.unidade_codigo='HOSP-02' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,6.0,HOSP-02,requisicoes_compras.unidade_codigo='HOSP-02' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,7.0,ESC-03,requisicoes_compras.unidade_codigo='ESC-03' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,8.0,IND-01,requisicoes_compras.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,9.0,IND-01,requisicoes_compras.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,10.0,HOSP-02,requisicoes_compras.unidade_codigo='HOSP-02' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,11.0,ESC-03,requisicoes_compras.unidade_codigo='ESC-03' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,12.0,IND-01,requisicoes_compras.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,13.0,HOSP-02,requisicoes_compras.unidade_codigo='HOSP-02' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,14.0,IND-01,requisicoes_compras.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,15.0,ESC-03,requisicoes_compras.unidade_codigo='ESC-03' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,16.0,IND-01,requisicoes_compras.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,17.0,HOSP-02,requisicoes_compras.unidade_codigo='HOSP-02' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,18.0,ESC-03,requisicoes_compras.unidade_codigo='ESC-03' não existe em filiais_pe.codigo_unidade
+CHAVE_ORFA,ERROR,requisicoes_compras,unidade_codigo,19.0,IND-01,requisicoes_compras.unidade_codigo='IND-01' não existe em filiais_pe.codigo_unidade
+PADRONIZACAO,WARNING,consumo_cmv,nome_filial,8.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,consumo_cmv,nome_filial,9.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,consumo_cmv,nome_filial,16.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,consumo_cmv,nome_filial,20.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,desperdicio_rdc216,nome_filial,5.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,desperdicio_rdc216,nome_filial,6.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,desperdicio_rdc216,nome_filial,13.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,desperdicio_rdc216,nome_filial,14.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,desperdicio_rdc216,nome_filial,18.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,desperdicio_rdc216,nome_filial,19.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,desperdicio_rdc216,nome_filial,26.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,desperdicio_rdc216,nome_filial,27.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,desperdicio_rdc216,nome_filial,30.0,Cozinha Satelite Complexo Suape,'Cozinha Satelite Complexo Suape' difere de filiais_pe.nome_unidade 'Cozinha Satélite Complexo Suape' só por acento (join por nome falha)
+PADRONIZACAO,WARNING,desperdicio_rdc216,turno,,"Almoco,Ceia,Jantar","turno grafado ['Almoco', 'Ceia', 'Jantar']; padrão das demais tabelas = minúsculo sem acento (['almoco', 'ceia', 'geral', 'jantar']). Joins por turno falham sem normalizar."
+PADRONIZACAO,WARNING,requisicoes_compras,unidade_medida,7.0,UNI,"'UNI' coexiste com outras grafias de 'unidade' ['UND', 'UNI']; padronizar para 'UN'"
+PADRONIZACAO,WARNING,requisicoes_compras,unidade_medida,15.0,UND,"'UND' coexiste com outras grafias de 'unidade' ['UND', 'UNI']; padronizar para 'UN'"
+PADRONIZACAO,WARNING,requisicoes_compras,unidade_medida,19.0,UNI,"'UNI' coexiste com outras grafias de 'unidade' ['UND', 'UNI']; padronizar para 'UN'"
+RUPTURA,WARNING,requisicoes_compras,qtd_pendente,5.0,10.0,PROXY: requisicao_estoque de 'Arroz Parboilizado 1kg' entregue parcialmente (pendente=10.0 KG)
+RUPTURA,WARNING,requisicoes_compras,qtd_pendente,7.0,5.0,PROXY: transferencia_unidade de 'Extrato de Tomate 1kg' entregue parcialmente (pendente=5.0 UNI)
+RUPTURA,WARNING,requisicoes_compras,qtd_pendente,15.0,1.0,PROXY: requisicao_estoque de 'Caldo de Galinha 1kg' entregue parcialmente (pendente=1.0 UND)
+RUPTURA,WARNING,requisicoes_compras,qtd_pendente,17.0,2.0,PROXY: transferencia_unidade de 'Azeite Composto' entregue parcialmente (pendente=2.0 GL)
+SEM_PK,WARNING,processamento_proteinas,,,,"tabela sem coluna identificadora; use a chave natural ['data_processamento', 'unidade_codigo', 'turno', 'nome_proteina'] para deduplicar/juntar"
+SEM_PK,WARNING,requisicoes_compras,,,,"tabela sem coluna identificadora; use a chave natural ['tipo_movimento', 'data_solicitacao', 'unidade_codigo', 'turno', 'nome_item'] para deduplicar/juntar"
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,3.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,3.0,0.0,custo=0 com peso_kg=52.1 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,6.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,6.0,0.0,custo=0 com peso_kg=48.6 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,8.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,8.0,0.0,custo=0 com peso_kg=26.4 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,10.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,10.0,0.0,custo=0 com peso_kg=22.5 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,12.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,12.0,0.0,custo=0 com peso_kg=39.8 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,14.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,14.0,0.0,custo=0 com peso_kg=18.2 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,16.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,16.0,0.0,custo=0 com peso_kg=58.4 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,19.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,19.0,0.0,custo=0 com peso_kg=51.2 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,21.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,21.0,0.0,custo=0 com peso_kg=29.1 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,23.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,23.0,0.0,custo=0 com peso_kg=25.6 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,25.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,25.0,0.0,custo=0 com peso_kg=51.0 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,27.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,27.0,0.0,custo=0 com peso_kg=46.0 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,temp_afericao_celsius,29.0,0.0,temp=0.0 usada como 'não aferido' (deveria ser NULL; distorce médias e mínimos de temperatura)
+SENTINELA_ZERO,WARNING,desperdicio_rdc216,custo_estimado_reais,29.0,0.0,custo=0 com peso_kg=49.0 (Resto Ingesta (Descarte Prato)): desperdício não valorado subestima o custo por PAX
+DESVIO_CMV_ALTO,INFO,consumo_cmv,desvio_cmv_percentual,2.0,11.32,Acem Bovina em Cubos (filial 1): desvio 11.32% > 10.0%
+DESVIO_CMV_ALTO,INFO,consumo_cmv,desvio_cmv_percentual,6.0,18.09,Batata Inglesa Lisa (filial 1): desvio 18.09% > 10.0%
+DESVIO_CMV_ALTO,INFO,consumo_cmv,desvio_cmv_percentual,7.0,12.94,Tomate Longa Vida (filial 1): desvio 12.94% > 10.0%
+DESVIO_CMV_ALTO,INFO,consumo_cmv,desvio_cmv_percentual,8.0,11.9,Acem Bovina em Cubos (filial 2): desvio 11.9% > 10.0%
+DESVIO_CMV_ALTO,INFO,consumo_cmv,desvio_cmv_percentual,15.0,10.56,Alcatra Fatiada p/ Bife (filial 1): desvio 10.56% > 10.0%
+DESVIO_CMV_ALTO,INFO,consumo_cmv,desvio_cmv_percentual,17.0,16.92,Cenoura Tipo Extra (filial 1): desvio 16.92% > 10.0%
+DESVIO_CMV_ALTO,INFO,consumo_cmv,desvio_cmv_percentual,21.0,20.0,Abobora Jacarezinho (filial 3): desvio 20.0% > 10.0%
+JANELA_TEMPORAL,INFO,todas,,,,"períodos: consumo_cmv: 2026-03-01 a 2026-03-04; desperdicio_rdc216: 2026-03-01 a 2026-03-04; processamento_proteinas: 2026-11-02 a 2026-11-14; requisicoes_compras: 2026-11-02 a 2026-11-13. SEM datas em comum entre: consumo_cmv x processamento_proteinas, consumo_cmv x requisicoes_compras, desperdicio_rdc216 x processamento_proteinas, desperdicio_rdc216 x requisicoes_compras (join por data retorna vazio)."
+PAX_DUPLA_CONTAGEM,INFO,desperdicio_rdc216,refeicoes_produzidas_pax,,,"30 linhas para 16 turnos (data, filial, turno): somar a coluna dá 37900 PAX, mas o real é 18610 (+104%). Para custo/PAX use um registro por (data, filial, turno), nunca SUM direto."
