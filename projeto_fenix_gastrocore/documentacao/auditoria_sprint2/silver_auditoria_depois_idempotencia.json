@@ -1,0 +1,590 @@
+{
+  "tables": {
+    "gastrocore_consumo_cmv_silver": {
+      "expected": 20,
+      "count": 20,
+      "columns": [
+        "id_consumo",
+        "data_competencia",
+        "id_filial",
+        "nome_filial",
+        "categoria_insumo",
+        "nome_insumo",
+        "qtd_prevista_kg",
+        "qtd_real_kg",
+        "custo_unitario_kg",
+        "cmv_orcado_reais",
+        "cmv_realizado_reais",
+        "desvio_cmv_reais",
+        "desvio_cmv_percentual",
+        "classificacao_abc",
+        "fator_correcao_teorico",
+        "fator_correcao_real",
+        "motivo_desvio"
+      ],
+      "types": [
+        {
+          "column": "id_consumo",
+          "type": "bigint",
+          "position": 1
+        },
+        {
+          "column": "data_competencia",
+          "type": "date",
+          "position": 2
+        },
+        {
+          "column": "id_filial",
+          "type": "bigint",
+          "position": 3
+        },
+        {
+          "column": "nome_filial",
+          "type": "text",
+          "position": 4
+        },
+        {
+          "column": "categoria_insumo",
+          "type": "text",
+          "position": 5
+        },
+        {
+          "column": "nome_insumo",
+          "type": "text",
+          "position": 6
+        },
+        {
+          "column": "qtd_prevista_kg",
+          "type": "double precision",
+          "position": 7
+        },
+        {
+          "column": "qtd_real_kg",
+          "type": "double precision",
+          "position": 8
+        },
+        {
+          "column": "custo_unitario_kg",
+          "type": "double precision",
+          "position": 9
+        },
+        {
+          "column": "cmv_orcado_reais",
+          "type": "double precision",
+          "position": 10
+        },
+        {
+          "column": "cmv_realizado_reais",
+          "type": "double precision",
+          "position": 11
+        },
+        {
+          "column": "desvio_cmv_reais",
+          "type": "double precision",
+          "position": 12
+        },
+        {
+          "column": "desvio_cmv_percentual",
+          "type": "double precision",
+          "position": 13
+        },
+        {
+          "column": "classificacao_abc",
+          "type": "text",
+          "position": 14
+        },
+        {
+          "column": "fator_correcao_teorico",
+          "type": "double precision",
+          "position": 15
+        },
+        {
+          "column": "fator_correcao_real",
+          "type": "double precision",
+          "position": 16
+        },
+        {
+          "column": "motivo_desvio",
+          "type": "text",
+          "position": 17
+        }
+      ],
+      "nulls": {
+        "id_consumo": 0,
+        "data_competencia": 0,
+        "id_filial": 0,
+        "nome_filial": 0,
+        "categoria_insumo": 0,
+        "nome_insumo": 0,
+        "qtd_prevista_kg": 0,
+        "qtd_real_kg": 0,
+        "custo_unitario_kg": 0,
+        "cmv_orcado_reais": 0,
+        "cmv_realizado_reais": 0,
+        "desvio_cmv_reais": 0,
+        "desvio_cmv_percentual": 0,
+        "classificacao_abc": 0,
+        "fator_correcao_teorico": 0,
+        "fator_correcao_real": 0,
+        "motivo_desvio": 0
+      },
+      "exact_duplicate_rows": 0,
+      "fingerprint": "8730b09e42f34ebd51757b5a8eb5e3c330dbf130c9c336608acecaecd1cd1e5e",
+      "count_ok": true
+    },
+    "gastrocore_desperdicio_rdc216_silver": {
+      "expected": 30,
+      "count": 30,
+      "columns": [
+        "id_registro",
+        "data_registro",
+        "id_filial",
+        "nome_filial",
+        "turno",
+        "tipo_descarte",
+        "peso_kg",
+        "custo_estimado_reais",
+        "refeicoes_produzidas_pax",
+        "resto_ingesta_por_pax_gramas",
+        "temp_afericao_celsius",
+        "status_sanitario",
+        "motivo_declarado",
+        "indicador_temperatura_zero",
+        "indicador_temperatura_abaixo_60",
+        "status_validacao_temperatura"
+      ],
+      "types": [
+        {
+          "column": "id_registro",
+          "type": "bigint",
+          "position": 1
+        },
+        {
+          "column": "data_registro",
+          "type": "date",
+          "position": 2
+        },
+        {
+          "column": "id_filial",
+          "type": "bigint",
+          "position": 3
+        },
+        {
+          "column": "nome_filial",
+          "type": "text",
+          "position": 4
+        },
+        {
+          "column": "turno",
+          "type": "text",
+          "position": 5
+        },
+        {
+          "column": "tipo_descarte",
+          "type": "text",
+          "position": 6
+        },
+        {
+          "column": "peso_kg",
+          "type": "double precision",
+          "position": 7
+        },
+        {
+          "column": "custo_estimado_reais",
+          "type": "double precision",
+          "position": 8
+        },
+        {
+          "column": "refeicoes_produzidas_pax",
+          "type": "bigint",
+          "position": 9
+        },
+        {
+          "column": "resto_ingesta_por_pax_gramas",
+          "type": "double precision",
+          "position": 10
+        },
+        {
+          "column": "temp_afericao_celsius",
+          "type": "double precision",
+          "position": 11
+        },
+        {
+          "column": "status_sanitario",
+          "type": "text",
+          "position": 12
+        },
+        {
+          "column": "motivo_declarado",
+          "type": "text",
+          "position": 13
+        },
+        {
+          "column": "indicador_temperatura_zero",
+          "type": "bigint",
+          "position": 14
+        },
+        {
+          "column": "indicador_temperatura_abaixo_60",
+          "type": "bigint",
+          "position": 15
+        },
+        {
+          "column": "status_validacao_temperatura",
+          "type": "text",
+          "position": 16
+        }
+      ],
+      "nulls": {
+        "id_registro": 0,
+        "data_registro": 0,
+        "id_filial": 0,
+        "nome_filial": 0,
+        "turno": 0,
+        "tipo_descarte": 0,
+        "peso_kg": 0,
+        "custo_estimado_reais": 0,
+        "refeicoes_produzidas_pax": 0,
+        "resto_ingesta_por_pax_gramas": 0,
+        "temp_afericao_celsius": 0,
+        "status_sanitario": 0,
+        "motivo_declarado": 0,
+        "indicador_temperatura_zero": 0,
+        "indicador_temperatura_abaixo_60": 0,
+        "status_validacao_temperatura": 0
+      },
+      "exact_duplicate_rows": 0,
+      "fingerprint": "72ec206423ed2fd2e9e42d6fa3796d0b3de13d8565d923d7c5b7f7ee3897236e",
+      "count_ok": true
+    },
+    "gastrocore_filiais_pe_silver": {
+      "expected": 5,
+      "count": 5,
+      "columns": [
+        "id_filial",
+        "codigo_unidade",
+        "nome_unidade",
+        "regiao",
+        "cidade",
+        "uf",
+        "tipo_operacao",
+        "capacidade_refeicoes_dia",
+        "meta_cmv_percentual",
+        "responsavel_tecnica",
+        "status_operacional"
+      ],
+      "types": [
+        {
+          "column": "id_filial",
+          "type": "bigint",
+          "position": 1
+        },
+        {
+          "column": "codigo_unidade",
+          "type": "text",
+          "position": 2
+        },
+        {
+          "column": "nome_unidade",
+          "type": "text",
+          "position": 3
+        },
+        {
+          "column": "regiao",
+          "type": "text",
+          "position": 4
+        },
+        {
+          "column": "cidade",
+          "type": "text",
+          "position": 5
+        },
+        {
+          "column": "uf",
+          "type": "text",
+          "position": 6
+        },
+        {
+          "column": "tipo_operacao",
+          "type": "text",
+          "position": 7
+        },
+        {
+          "column": "capacidade_refeicoes_dia",
+          "type": "bigint",
+          "position": 8
+        },
+        {
+          "column": "meta_cmv_percentual",
+          "type": "double precision",
+          "position": 9
+        },
+        {
+          "column": "responsavel_tecnica",
+          "type": "text",
+          "position": 10
+        },
+        {
+          "column": "status_operacional",
+          "type": "text",
+          "position": 11
+        }
+      ],
+      "nulls": {
+        "id_filial": 0,
+        "codigo_unidade": 0,
+        "nome_unidade": 0,
+        "regiao": 0,
+        "cidade": 0,
+        "uf": 0,
+        "tipo_operacao": 0,
+        "capacidade_refeicoes_dia": 0,
+        "meta_cmv_percentual": 0,
+        "responsavel_tecnica": 0,
+        "status_operacional": 0
+      },
+      "exact_duplicate_rows": 0,
+      "fingerprint": "eaa89ad35fd81513f79c97774e8655627ad0257dacd9de12261bfa05c32e59bd",
+      "count_ok": true
+    },
+    "gastrocore_processamento_proteinas_silver": {
+      "expected": 18,
+      "count": 18,
+      "columns": [
+        "data_processamento",
+        "unidade_codigo",
+        "turno",
+        "tipo_proteina",
+        "nome_proteina",
+        "peso_bruto_kg",
+        "peso_pos_descong_kg",
+        "apara_kg",
+        "rejeito_kg",
+        "peso_limpo_kg",
+        "perda_total_kg",
+        "perda_pct",
+        "fator_correcao_real",
+        "limite_perda_pct",
+        "status_perda",
+        "comparacao_limite_perda",
+        "diferenca_limite_perda_pp"
+      ],
+      "types": [
+        {
+          "column": "data_processamento",
+          "type": "date",
+          "position": 1
+        },
+        {
+          "column": "unidade_codigo",
+          "type": "text",
+          "position": 2
+        },
+        {
+          "column": "turno",
+          "type": "text",
+          "position": 3
+        },
+        {
+          "column": "tipo_proteina",
+          "type": "text",
+          "position": 4
+        },
+        {
+          "column": "nome_proteina",
+          "type": "text",
+          "position": 5
+        },
+        {
+          "column": "peso_bruto_kg",
+          "type": "double precision",
+          "position": 6
+        },
+        {
+          "column": "peso_pos_descong_kg",
+          "type": "double precision",
+          "position": 7
+        },
+        {
+          "column": "apara_kg",
+          "type": "double precision",
+          "position": 8
+        },
+        {
+          "column": "rejeito_kg",
+          "type": "double precision",
+          "position": 9
+        },
+        {
+          "column": "peso_limpo_kg",
+          "type": "double precision",
+          "position": 10
+        },
+        {
+          "column": "perda_total_kg",
+          "type": "double precision",
+          "position": 11
+        },
+        {
+          "column": "perda_pct",
+          "type": "double precision",
+          "position": 12
+        },
+        {
+          "column": "fator_correcao_real",
+          "type": "double precision",
+          "position": 13
+        },
+        {
+          "column": "limite_perda_pct",
+          "type": "double precision",
+          "position": 14
+        },
+        {
+          "column": "status_perda",
+          "type": "text",
+          "position": 15
+        },
+        {
+          "column": "comparacao_limite_perda",
+          "type": "text",
+          "position": 16
+        },
+        {
+          "column": "diferenca_limite_perda_pp",
+          "type": "double precision",
+          "position": 17
+        }
+      ],
+      "nulls": {
+        "data_processamento": 0,
+        "unidade_codigo": 0,
+        "turno": 0,
+        "tipo_proteina": 0,
+        "nome_proteina": 0,
+        "peso_bruto_kg": 0,
+        "peso_pos_descong_kg": 0,
+        "apara_kg": 0,
+        "rejeito_kg": 0,
+        "peso_limpo_kg": 0,
+        "perda_total_kg": 0,
+        "perda_pct": 0,
+        "fator_correcao_real": 0,
+        "limite_perda_pct": 0,
+        "status_perda": 0,
+        "comparacao_limite_perda": 0,
+        "diferenca_limite_perda_pp": 0
+      },
+      "exact_duplicate_rows": 0,
+      "fingerprint": "a0ffb287c59e13d6ceb6e2674ca2821c130325ac13fec153a8084a6e8a8df1ad",
+      "count_ok": true
+    },
+    "gastrocore_requisicoes_compras_silver": {
+      "expected": 18,
+      "count": 18,
+      "columns": [
+        "tipo_movimento",
+        "data_solicitacao",
+        "unidade_codigo",
+        "turno",
+        "categoria_item",
+        "nome_item",
+        "unidade_medida",
+        "saldo_estoque",
+        "qtd_solicitada",
+        "qtd_entregue",
+        "qtd_pendente",
+        "valor_unit_estimado",
+        "valor_total_estimado"
+      ],
+      "types": [
+        {
+          "column": "tipo_movimento",
+          "type": "text",
+          "position": 1
+        },
+        {
+          "column": "data_solicitacao",
+          "type": "date",
+          "position": 2
+        },
+        {
+          "column": "unidade_codigo",
+          "type": "text",
+          "position": 3
+        },
+        {
+          "column": "turno",
+          "type": "text",
+          "position": 4
+        },
+        {
+          "column": "categoria_item",
+          "type": "text",
+          "position": 5
+        },
+        {
+          "column": "nome_item",
+          "type": "text",
+          "position": 6
+        },
+        {
+          "column": "unidade_medida",
+          "type": "text",
+          "position": 7
+        },
+        {
+          "column": "saldo_estoque",
+          "type": "double precision",
+          "position": 8
+        },
+        {
+          "column": "qtd_solicitada",
+          "type": "double precision",
+          "position": 9
+        },
+        {
+          "column": "qtd_entregue",
+          "type": "double precision",
+          "position": 10
+        },
+        {
+          "column": "qtd_pendente",
+          "type": "double precision",
+          "position": 11
+        },
+        {
+          "column": "valor_unit_estimado",
+          "type": "double precision",
+          "position": 12
+        },
+        {
+          "column": "valor_total_estimado",
+          "type": "double precision",
+          "position": 13
+        }
+      ],
+      "nulls": {
+        "tipo_movimento": 0,
+        "data_solicitacao": 0,
+        "unidade_codigo": 0,
+        "turno": 0,
+        "categoria_item": 0,
+        "nome_item": 0,
+        "unidade_medida": 0,
+        "saldo_estoque": 0,
+        "qtd_solicitada": 0,
+        "qtd_entregue": 0,
+        "qtd_pendente": 0,
+        "valor_unit_estimado": 0,
+        "valor_total_estimado": 0
+      },
+      "exact_duplicate_rows": 0,
+      "fingerprint": "52f93525476e53eb5f3fb6f42b0bea78e0260ce47141949e942b3d5e6f5369f5",
+      "count_ok": true
+    }
+  },
+  "total": 91,
+  "total_ok": true,
+  "all_counts_ok": true
+}

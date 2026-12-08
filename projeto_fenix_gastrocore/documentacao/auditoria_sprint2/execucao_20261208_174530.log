@@ -1,0 +1,27 @@
+﻿[17:45:30] INICIO DA AUDITORIA SPRINT 2
+[17:45:30] Projeto: C:\Users\welli\Documents\APONT SOFTEX\projeto_fenix_gastrocore
+[17:45:30] ETAPA 1 - Validacao do ambiente
+[17:45:31] Docker version 29.10.1, build c48360f
+[17:45:31] Docker: OK
+[17:45:31] Container: running
+[17:45:31] PostgreSQL: healthy
+[17:45:31] ETAPA 2 - Preparando auditoria SQL
+[17:45:31] ETAPA 3 - Auditoria SQL inicial
+[17:46:33] ERRO FATAL: Python retornou codigo de erro 1.
+
+============================================================
+RESULTADO FINAL - AUDITORIA SPRINT 2
+============================================================
+
+Infraestrutura: DOCKER E POSTGRESQL HEALTHY
+Auditoria SQL: NAO EXECUTADA
+Idempotencia: NAO EXECUTADA
+run_all.sh: NAO INSPECIONADO
+Mapeamento: PENDENTE DE APROVACAO
+Erro fatal: Python retornou codigo de erro 1.
+
+Log: C:\Users\welli\Documents\APONT SOFTEX\projeto_fenix_gastrocore\documentacao\auditoria_sprint2\execucao_20261208_174530.log
+Relatorio: C:\Users\welli\Documents\APONT SOFTEX\projeto_fenix_gastrocore\documentacao\auditoria_sprint2\relatorio_20261208_174530.md
+
+Nenhum commit ou push foi executado por este procedimento.
+============================================================

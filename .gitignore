@@ -1,0 +1,10 @@
+﻿# Ignorar os demais projetos e materiais de APONT SOFTEX
+*
+
+# Manter a configuracao do repositorio
+!.gitignore
+!.gitattributes
+
+# Manter somente o projeto Fenix GastroCore
+!projeto_fenix_gastrocore/
+!projeto_fenix_gastrocore/**
