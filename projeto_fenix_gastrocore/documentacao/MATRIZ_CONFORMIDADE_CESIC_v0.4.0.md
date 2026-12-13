@@ -1,55 +1,55 @@
 ﻿# MATRIZ DE CONFORMIDADE CESIC
 **Projeto:** Fenix GastroCore
 **Camada:** Silver
-**VersÃ£o:** 0.4.0
-**Status:** Documento tÃ©cnico de trabalho â€” pendente de validaÃ§Ã£o da CESIC
+**Versão:** 0.4.0
+**Status:** Documento técnico de trabalho — pendente de validação da CESIC
 
 ## 1. Objetivo
 
-Consolidar os resultados das verificaÃ§Ãµes realizadas sobre os dados da camada Silver, relacionando os critÃ©rios tÃ©cnicos e de negÃ³cio Ã s evidÃªncias disponÃ­veis.
+Consolidar os resultados das verificações realizadas sobre os dados da camada Silver, relacionando os critérios técnicos e de negócio às evidências disponíveis.
 
-Esta matriz nÃ£o representa homologaÃ§Ã£o das regras de negÃ³cio. Os itens que dependem de interpretaÃ§Ã£o ou confirmaÃ§Ã£o da CESIC permanecem identificados como pendentes.
+Esta matriz não representa homologação das regras de negócio. Os itens que dependem de interpretação ou confirmação da CESIC permanecem identificados como pendentes.
 
 ## 2. Matriz de conformidade
 
-| ID | CritÃ©rio | Resultado | EvidÃªncia / ObservaÃ§Ã£o |
+| ID | Critério | Resultado | Evidência / Observação |
 |---|---|---|---|
-| C01 | PreservaÃ§Ã£o dos dados Bronze | Conforme | Os cinco arquivos foram comparados com seus correspondentes Silver. |
-| C02 | HigienizaÃ§Ã£o e padronizaÃ§Ã£o | Conforme tecnicamente | Pipeline aplica padronizaÃ§Ã£o de cabeÃ§alhos, textos e tratamento de marcadores de ausÃªncia. |
-| C03 | ConversÃ£o e validaÃ§Ã£o de datas | Conforme | Campos de data avaliados apresentaram valores vÃ¡lidos. |
-| C04 | PadronizaÃ§Ã£o de unidades | Parcial | Existem unidades que dependem de equivalÃªncia e interpretaÃ§Ã£o da CESIC. |
-| C05 | Fator de correÃ§Ã£o (FC â‰¥ 1) | Conforme nos campos testados | VerificaÃ§Ãµes realizadas nos campos de fator de correÃ§Ã£o real e teÃ³rico. |
-| C06 | Peso bruto â‰¥ peso limpo | Conforme | RelaÃ§Ã£o verificada nos registros de processamento de proteÃ­nas. |
-| C07 | Integridade referencial | Parcial | RelaÃ§Ãµes avaliadas nÃ£o apresentaram chaves Ã³rfÃ£s; cobertura das relaÃ§Ãµes ainda nÃ£o Ã© integral. |
-| C08 | InterpretaÃ§Ã£o de temperatura igual a zero | Pendente | Os 13 registros com temperatura zero precisam de interpretaÃ§Ã£o operacional. |
-| C09 | Controle de lotes vencidos | NÃ£o verificÃ¡vel | Os arquivos analisados nÃ£o apresentam informaÃ§Ãµes suficientes de lote e validade. |
-| C10 | Regra DA-1 | Parcial | Necessita confirmaÃ§Ã£o da definiÃ§Ã£o e dos critÃ©rios oficiais. |
-| C11 | PreservaÃ§Ã£o dos campos originais | Conforme | ComparaÃ§Ã£o de 69 campos originais, sem divergÃªncias de valores nos cinco datasets. |
-| C12 | ConsistÃªncia aritmÃ©tica do CMV | Conforme nos testes realizados | FÃ³rmulas e relaÃ§Ãµes aritmÃ©ticas implementadas foram verificadas. |
-| C13 | ConsistÃªncia aritmÃ©tica de compras | Conforme nos testes realizados | Quantidade solicitada = entregue + pendente; valor total compatÃ­vel com quantidade e valor unitÃ¡rio, conforme tolerÃ¢ncia aplicada. |
-| C14 | ComparaÃ§Ã£o entre perda e limite de perda | Conforme tecnicamente | Indicador descritivo de comparaÃ§Ã£o foi produzido, sem caracterizar automaticamente nÃ£o conformidade. |
-| C15 | Unicidade das chaves internas | Parcial | A pipeline declara chaves para CMV, desperdÃ­cio e filiais, mas nÃ£o implementa validaÃ§Ã£o de unicidade para compras e processamento de proteÃ­nas. |
+| C01 | Preservação dos dados Bronze | Conforme | Os cinco arquivos foram comparados com seus correspondentes Silver. |
+| C02 | Higienização e padronização | Conforme tecnicamente | Pipeline aplica padronização de cabeçalhos, textos e tratamento de marcadores de ausência. |
+| C03 | Conversão e validação de datas | Conforme | Campos de data avaliados apresentaram valores válidos. |
+| C04 | Padronização de unidades | Parcial | Existem unidades que dependem de equivalência e interpretação da CESIC. |
+| C05 | Fator de correção (FC ≥ 1) | Conforme nos campos testados | Verificações realizadas nos campos de fator de correção real e teórico. |
+| C06 | Peso bruto ≥ peso limpo | Conforme | Relação verificada nos registros de processamento de proteínas. |
+| C07 | Integridade referencial | Não conforme (depende da P04) | O Data Quality Gate (`data_quality_gate.py`, executado em 13/12/2026 sobre a Silver exportada do PostgreSQL) aponta 36 ocorrências CHAVE_ORFA (ERROR): códigos IND/HOSP/ESC de `processamento_proteinas` e `requisicoes_compras` não existem em `filiais_pe` (FIL-*). A correspondência depende da tabela oficial (P04); nenhum código foi unificado. A redação anterior desta linha afirmava ausência de chaves órfãs e foi corrigida. |
+| C08 | Interpretação de temperatura igual a zero | Pendente | Os 13 registros com temperatura zero precisam de interpretação operacional. |
+| C09 | Controle de lotes vencidos | Não verificável | Os arquivos analisados não apresentam informações suficientes de lote e validade. |
+| C10 | Regra DA-1 | Parcial | Necessita confirmação da definição e dos critérios oficiais. |
+| C11 | Preservação dos campos originais | Conforme | Comparação de 69 campos originais, sem divergências de valores nos cinco datasets. |
+| C12 | Consistência aritmética do CMV | Conforme nos testes realizados | Fórmulas e relações aritméticas implementadas foram verificadas. |
+| C13 | Consistência aritmética de compras | Conforme nos testes realizados | Quantidade solicitada = entregue + pendente; valor total compatível com quantidade e valor unitário, conforme tolerância aplicada. |
+| C14 | Comparação entre perda e limite de perda | Conforme tecnicamente | Indicador descritivo de comparação foi produzido, sem caracterizar automaticamente não conformidade. |
+| C15 | Unicidade das chaves internas | Parcial | A pipeline declara chaves para CMV, desperdício e filiais, mas não implementa validação de unicidade para compras e processamento de proteínas. |
 
-## 3. EvidÃªncias quantitativas
+## 3. Evidências quantitativas
 
 ### 3.1 Integridade dos arquivos
 
 | Dataset | Bronze | Silver | Campos originais divergentes |
 |---|---:|---:|---:|
 | CMV | 20 | 20 | 0 |
-| DesperdÃ­cio | 30 | 30 | 0 |
+| Desperdício | 30 | 30 | 0 |
 | Filiais | 5 | 5 | 0 |
-| Processamento de proteÃ­nas | 18 | 18 | 0 |
-| RequisiÃ§Ãµes de compras | 18 | 18 | 0 |
+| Processamento de proteínas | 18 | 18 | 0 |
+| Requisições de compras | 18 | 18 | 0 |
 | **Total** | **91** | **91** | **0** |
 
-Foram preservados os registros e valores originais comparados. A camada Silver acrescentou cinco campos derivados: trÃªs relacionados Ã  temperatura e dois relacionados Ã  perda no processamento de proteÃ­nas.
+Foram preservados os registros e valores originais comparados. A camada Silver acrescentou cinco campos derivados: três relacionados à temperatura e dois relacionados à perda no processamento de proteínas.
 
-### 3.2 Temperatura â€” desperdÃ­cio
+### 3.2 Temperatura — desperdício
 
 Foram identificados 30 registros:
 
-| ClassificaÃ§Ã£o tÃ©cnica atual | Quantidade |
+| Classificação técnica atual | Quantidade |
 |---|---:|
 | ZERO_PENDENTE_INTERPRETACAO | 13 |
 | ABAIXO_60C_REVISAR | 2 |
@@ -57,49 +57,49 @@ Foram identificados 30 registros:
 | NAO_APLICAVEL | 2 |
 | **Total** | **30** |
 
-Os 13 registros com temperatura zero correspondem a registros de Resto Ingesta. A interpretaÃ§Ã£o operacional do valor zero ainda depende de confirmaÃ§Ã£o.
+Os 13 registros com temperatura zero correspondem a registros de Resto Ingesta. A interpretação operacional do valor zero ainda depende de confirmação.
 
-Foram identificados dois registros de Sobra Limpa abaixo de 60Â°C:
-- ID 4: 58,4Â°C.
-- ID 17: 56,9Â°C.
+Foram identificados dois registros de Sobra Limpa abaixo de 60°C:
+- ID 4: 58,4°C.
+- ID 17: 56,9°C.
 
-Esses resultados representam alertas para revisÃ£o, nÃ£o uma conclusÃ£o automÃ¡tica sobre a causa ou a responsabilidade pelo ocorrido.
+Esses resultados representam alertas para revisão, não uma conclusão automática sobre a causa ou a responsabilidade pelo ocorrido.
 
-### 3.3 Processamento de proteÃ­nas
+### 3.3 Processamento de proteínas
 
-A comparaÃ§Ã£o entre perda percentual e limite de perda apresentou:
+A comparação entre perda percentual e limite de perda apresentou:
 
-| Resultado da comparaÃ§Ã£o | Quantidade |
+| Resultado da comparação | Quantidade |
 |---|---:|
 | Acima do limite | 8 |
 | Abaixo do limite | 8 |
 | No limite | 2 |
 | **Total** | **18** |
 
-A classificaÃ§Ã£o Ã© descritiva. A interpretaÃ§Ã£o de conformidade depende da regra oficial aplicÃ¡vel ao produto e ao processo.
+A classificação é descritiva. A interpretação de conformidade depende da regra oficial aplicável ao produto e ao processo.
 
-## 4. LimitaÃ§Ãµes tÃ©cnicas identificadas
+## 4. Limitações técnicas identificadas
 
-A inspeÃ§Ã£o do cÃ³digo publicado da pipeline V2 identificou pontos que precisam de complementaÃ§Ã£o:
+A inspeção do código publicado da pipeline V2 identificou pontos que precisam de complementação:
 
-1. NÃ£o hÃ¡ validaÃ§Ã£o explÃ­cita automatizada para a soma de peso pÃ³s-descongelamento, aparas e rejeitos em relaÃ§Ã£o ao peso limpo.
-2. NÃ£o hÃ¡ validaÃ§Ã£o explÃ­cita automatizada para perda total = peso bruto âˆ’ peso limpo.
-3. NÃ£o hÃ¡ validaÃ§Ã£o explÃ­cita automatizada para percentual de perda = perda total / peso bruto Ã— 100.
-4. Compras e processamento de proteÃ­nas ainda nÃ£o possuem validaÃ§Ã£o de unicidade de chaves na configuraÃ§Ã£o atual.
-5. Algumas comparaÃ§Ãµes numÃ©ricas utilizam igualdade direta, podendo ser aprimoradas com tolerÃ¢ncias numÃ©ricas.
-6. A integridade referencial ainda precisa contemplar todas as relaÃ§Ãµes e domÃ­nios relevantes.
+1. Não há validação explícita automatizada para a soma de peso pós-descongelamento, aparas e rejeitos em relação ao peso limpo.
+2. Não há validação explícita automatizada para perda total = peso bruto − peso limpo.
+3. Não há validação explícita automatizada para percentual de perda = perda total / peso bruto × 100.
+4. Compras e processamento de proteínas ainda não possuem validação de unicidade de chaves na configuração atual.
+5. Algumas comparações numéricas utilizam igualdade direta, podendo ser aprimoradas com tolerâncias numéricas.
+6. A integridade referencial ainda precisa contemplar todas as relações e domínios relevantes.
 
-**ObservaÃ§Ã£o:** as verificaÃ§Ãµes descritas como realizadas em anÃ¡lises anteriores nÃ£o devem ser confundidas com testes automatizados presentes no cÃ³digo publicado. A implementaÃ§Ã£o deverÃ¡ ser comprovada por cÃ³digo e relatÃ³rio de execuÃ§Ã£o.
+**Observação:** as verificações descritas como realizadas em análises anteriores não devem ser confundidas com testes automatizados presentes no código publicado. A implementação deverá ser comprovada por código e relatório de execução.
 
 ## 5. Encaminhamento
 
-A matriz deverÃ¡ ser submetida Ã  CESIC para validaÃ§Ã£o das regras de negÃ³cio pendentes.
+A matriz deverá ser submetida à CESIC para validação das regras de negócio pendentes.
 
-ApÃ³s as respostas, recomenda-se:
-- atualizar os critÃ©rios e seus respectivos status;
-- revisar o dicionÃ¡rio de dados;
-- implementar os testes aprovados na prÃ³xima versÃ£o da pipeline;
-- executar novamente a validaÃ§Ã£o da camada Silver;
-- atualizar os relatÃ³rios de qualidade e o dossiÃª tÃ©cnico.
+Após as respostas, recomenda-se:
+- atualizar os critérios e seus respectivos status;
+- revisar o dicionário de dados;
+- implementar os testes aprovados na próxima versão da pipeline;
+- executar novamente a validação da camada Silver;
+- atualizar os relatórios de qualidade e o dossiê técnico.
 
-**Status geral:** tecnicamente avaliado, com pendÃªncias de negÃ³cio e de automaÃ§Ã£o. NÃ£o homologado pela CESIC.
+**Status geral:** tecnicamente avaliado, com pendências de negócio e de automação. Não homologado pela CESIC.
