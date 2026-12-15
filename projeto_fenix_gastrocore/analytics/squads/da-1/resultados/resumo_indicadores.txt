@@ -1,0 +1,82 @@
+== ind01_sobra_limpa_g_pax
+id_filial  turnos   pax  peso_kg  custo_reais  g_por_pax  reais_por_1000_pax
+        1       5  8510     87.8       1220.0      10.32              143.36
+        2       5  5240    113.0       1582.0      21.56              301.91
+        3       3  2880     29.0        406.0      10.07              140.97
+        4       2  1660     27.9        390.6      16.81              235.30
+   GLOBAL      15 18290    257.7       3598.6      14.09              196.75
+
+== ind02_resto_ingesta_g_pax
+id_filial  turnos  turnos_acima_35g   pax  peso_kg  g_por_pax
+        1       5                 1  8510    250.3      29.41
+        2       4                 4  3770    164.0      43.50
+        3       2                 0  1900     55.5      29.21
+        4       2                 0  1660     48.1      28.98
+   GLOBAL      13                 5 15840    517.9      32.70
+
+== ind02_resto_ingesta_por_turno
+data_registro  id_filial  turno  peso_kg  custo_reais  pax  g_por_pax  acima_meta
+   2026-03-01          1 Almoco     52.1          0.0 1850      28.16       False
+   2026-03-01          1 Jantar     39.8          0.0  950      41.89        True
+   2026-03-01          2 Almoco     48.6          0.0 1120      43.39        True
+   2026-03-01          2   Ceia     18.2          0.0  320      56.88        True
+   2026-03-01          3 Almoco     26.4          0.0  940      28.09       False
+   2026-03-01          4 Almoco     22.5          0.0  820      27.44       False
+   2026-03-02          1 Almoco     58.4          0.0 1920      30.42       False
+   2026-03-02          2 Almoco     51.2          0.0 1180      43.39        True
+   2026-03-02          3 Almoco     29.1          0.0  960      30.31       False
+   2026-03-02          4 Almoco     25.6          0.0  840      30.48       False
+   2026-03-03          1 Almoco     51.0          0.0 1890      26.98       False
+   2026-03-03          2 Almoco     46.0          0.0 1150      40.00        True
+   2026-03-04          1 Almoco     49.0          0.0 1900      25.79       False
+
+== ind03_custo_desperdicio_tipo
+                 tipo_descarte  registros  peso_kg  custo_reais  participacao_custo_pct
+ Sobra Limpa (Nao Distribuida)         15    257.7      3598.60                   89.85
+ Perda em Pre-Preparo (Aparas)          2     73.9       406.45                   10.15
+Resto Ingesta (Descarte Prato)         13    517.9         0.00                    0.00
+
+== ind04_abc_desvio_cmv
+                  nome_insumo  desvio_cmv_reais  acumulado_pct classe
+         Acem Bovina em Cubos           2190.75          29.06      A
+      Alcatra Fatiada p/ Bife           1672.00          51.24      A
+          Carne Moida Patinho           1008.00          64.62      A
+          Lombo Suino Fatiado            648.00          73.21      A
+       File de Tilapia Fresco            456.00          79.26      A
+          Batata Inglesa Lisa            269.80          82.84      A
+     Carne de Sol de Primeira            252.00          86.19      B
+   Coxa e Sobrecoxa Desossada            247.50          89.47      B
+     Peito de Frango Sem Osso            237.60          92.62      B
+           Cenoura Tipo Extra            140.80          94.49      B
+          Abobora Jacarezinho            105.60          95.89      B
+            Tomate Longa Vida             97.90          97.19      C
+  Mandioca Manteiga Macaxeira             81.20          98.27      C
+       Queijo Coalho em Cubos             61.50          99.08      C
+    Arroz Parboilizado Tipo 1             31.00          99.49      C
+   Feijao Carioca Selecionado             25.20          99.83      C
+Manga Tommy em Cubos (Salada)             13.00         100.00      C
+
+== ind05_iafc
+       categoria_insumo  qtd_prevista_kg  custo_rendimento_reais  desvio_cmv_reais  iafc_ponderado_pct
+        Proteina Bovina           1375.0                 4776.96           4870.75                9.25
+             Hortifruti            765.0                  694.85            708.30               13.98
+         Proteina Suina            505.0                  624.64            648.00                5.15
+           Proteina Ave            700.0                  461.72            485.10                3.67
+         Proteina Peixe            180.0                  443.33            456.00                6.48
+Proteina Caprina/Bovina            190.0                  208.17            252.00                2.61
+        Graos e Cereais            275.0                   46.26             56.20                2.35
+             Laticinios             90.0                   36.18             61.50                0.98
+                 GLOBAL           4080.0                 7292.12           7537.85                7.59
+
+== ind06_perda_proteina_excedente
+unidade_codigo  registros  registros_acima  peso_bruto_kg  perda_total_kg  perda_permitida_kg  excedente_kg  excedente_sobre_perda_pct
+        ESC-03          4                1          128.0            24.2               25.00          4.00                      16.53
+       HOSP-02          5                2          139.0            30.7               30.60          1.52                       4.95
+        IND-01          9                5          327.0            83.3               82.58          3.82                       4.59
+        GLOBAL         18                8          594.0           138.2              138.18          9.34                       6.76
+
+== ind06_top3_registros
+data_processamento unidade_codigo            nome_proteina            status_perda  excedente_kg
+        2026-11-05         ESC-03 File de Frango Congelado CRITICO_DESCONGELAMENTO           4.0
+        2026-11-06         IND-01   Costela Bovina Serrada         ACIMA_DO_LIMITE           2.0
+        2026-11-13        HOSP-02  Costela Suina Congelada         ACIMA_DO_LIMITE           1.0

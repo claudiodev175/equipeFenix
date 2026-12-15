@@ -1,0 +1,4 @@
+data_processamento,unidade_codigo,nome_proteina,status_perda,excedente_kg
+2026-11-05,ESC-03,File de Frango Congelado,CRITICO_DESCONGELAMENTO,4.0
+2026-11-06,IND-01,Costela Bovina Serrada,ACIMA_DO_LIMITE,2.0
+2026-11-13,HOSP-02,Costela Suina Congelada,ACIMA_DO_LIMITE,1.0
