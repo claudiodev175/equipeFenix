@@ -1,0 +1,7 @@
+IND-01: linhas py=5 sql=5 | maior diferenca=4.55e-13 | OK
+IND-02: linhas py=5 sql=5 | maior diferenca=2.84e-14 | OK
+IND-03: linhas py=3 sql=3 | maior diferenca=1.14e-13 | OK
+IND-04: linhas py=17 sql=17 | maior diferenca=1.42e-14 | OK
+IND-05: linhas py=9 sql=9 | maior diferenca=1.82e-12 | OK
+IND-06: linhas py=4 sql=4 | maior diferenca=2.84e-14 | OK
+RESULTADO: APROVADO
