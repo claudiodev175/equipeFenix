@@ -1,0 +1,47 @@
+         tabela          | bronze | esperado_silver | silver | removidas_dup_exatas | resultado 
+-------------------------+--------+-----------------+--------+----------------------+-----------
+ cardapios_faturamento   |   2162 |            2160 |   2160 |                    2 | OK
+ consumo_cmv             |   8644 |            8640 |   8640 |                    4 | OK
+ desperdicio_rdc216      |   4864 |            4860 |   4860 |                    4 | OK
+ estoque_lotes           |    130 |             130 |    130 |                    0 | OK
+ filiais_pe              |      5 |               5 |      5 |                    0 | OK
+ processamento_proteinas |    438 |             436 |    436 |                    2 | OK
+ requisicoes_compras     |    438 |             436 |    436 |                    2 | OK
+ termometria_rdc216      |   4143 |            4140 |   4140 |                    3 | OK
+(8 rows)
+
+ tabela | coluna | falhas | exemplo 
+--------+--------+--------+---------
+(0 rows)
+
+           checagem           | falhas 
+------------------------------+--------
+ TOTAL de falhas de conversao |      0
+(1 row)
+
+       campo       |  valor  | count 
+-------------------+---------+-------
+ classificacao_abc | Curva A |  4319
+ classificacao_abc | Curva B |  2880
+ classificacao_abc | Curva C |  1441
+ turno             | Almoco  | 11606
+ turno             | Ceia    |  3897
+ turno             | Geral   |   128
+ turno             | Jantar  |  5041
+ unidade_medida    | GL      |    42
+ unidade_medida    | KG      |   391
+ unidade_medida    | UN      |   133
+(10 rows)
+
+         tabela          |            impressao             
+-------------------------+----------------------------------
+ cardapios_faturamento   | 865dd765c425cf960c822a5aa21d0d76
+ consumo_cmv             | 6c33897ae3abd704be493334086efa8d
+ desperdicio_rdc216      | 0f1dc789b1a7af0f4847d61ef71df60f
+ estoque_lotes           | f73a02e3b616cc2c38904d9103b4581a
+ filiais_pe              | 9524670e04f5cc51b90a7b4706a2a72d
+ processamento_proteinas | cc374432100eddaf133ebf620a00cdb2
+ requisicoes_compras     | 4194f89d1416843a91d12e9644e4786a
+ termometria_rdc216      | 1b483957b2b75724b16857a6fe0f0467
+(8 rows)
+
