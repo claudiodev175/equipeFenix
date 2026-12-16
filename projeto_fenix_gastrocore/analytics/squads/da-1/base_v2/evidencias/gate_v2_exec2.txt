@@ -1,0 +1,38 @@
+                   regra                   | severidade | ocorrencias 
+-------------------------------------------+------------+-------------
+ G04B_CUSTO_UNITARIO_ZERO                  | ALERTA     |           3
+ G06_CAMPO_OBRIGATORIO_NULO                | ALERTA     |          14
+ G08_PL_DIFERE_DESCONG_MENOS_APARA_REJEITO | ALERTA     |           6
+ G12_PAX_SERVIDO_MAIOR_QUE_PREVISTO        | ALERTA     |           1
+ G12_PAX_SERVIDO_ZERO                      | ALERTA     |           2
+ G13_CMV_PCT_DIFERE                        | ALERTA     |           1
+ G13_FATURAMENTO_REAL_DIFERE               | ALERTA     |           3
+ G15_RESTO_G_PAX_DIFERE                    | ALERTA     |           1
+ G16_CONFORMIDADE_INCOERENTE               | ALERTA     |           2
+ G17_VALIDADE_ANTES_DA_SOLICITACAO         | ALERTA     |           1
+ G17_VALIDADE_ANTES_DO_RECEBIMENTO         | ALERTA     |           2
+ G17_VALOR_LOTE_DIFERE                     | ALERTA     |           2
+ G20_PAX_DIFERE_DO_CARDAPIO                | ALERTA     |           8
+ G20_PAX_VARIA_NO_TURNO                    | ALERTA     |           3
+ G04_VALOR_NEGATIVO                        | ERRO       |          18
+ G05_TEMPERATURA_IMPOSSIVEL                | ERRO       |           6
+ G07_FC_MENOR_QUE_1                        | ERRO       |           8
+ G07_PB_MENOR_QUE_PL                       | ERRO       |           4
+ G11_CMV_ORCADO_DIFERE                     | INFO       |           3
+ G11_CMV_REALIZADO_DIFERE                  | INFO       |           6
+ G18_AZEITE_FRACIONADO                     | INFO       |           3
+(21 rows)
+
+ severidade | ocorrencias 
+------------+-------------
+ ALERTA     |          49
+ ERRO       |          36
+ INFO       |          12
+ TOTAL      |          97
+(4 rows)
+
+          impressao_gate          
+----------------------------------
+ e5d887a641433c81e4689098c53d0c5f
+(1 row)
+

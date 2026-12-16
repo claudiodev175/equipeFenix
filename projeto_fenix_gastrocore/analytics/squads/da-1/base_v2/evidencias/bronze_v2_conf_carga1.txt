@@ -1,0 +1,10 @@
+tabela                   sha_csv        sha_bronze     resultado
+filiais_pe               fd544da0d884   fd544da0d884   IGUAL
+consumo_cmv              be4d493f0c1b   be4d493f0c1b   IGUAL
+desperdicio_rdc216       de62b034bdd1   de62b034bdd1   IGUAL
+processamento_proteinas  ab47e53236b7   ab47e53236b7   IGUAL
+requisicoes_compras      2bbc2f6430ee   2bbc2f6430ee   IGUAL
+cardapios_faturamento    e62bb73e9851   e62bb73e9851   IGUAL
+estoque_lotes            eff729d98e9a   eff729d98e9a   IGUAL
+termometria_rdc216       1d30585f05ac   1d30585f05ac   IGUAL
+RESULTADO: APROVADO

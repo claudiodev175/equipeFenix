@@ -1,0 +1,18 @@
+\set ON_ERROR_STOP on
+-- Carga da Bronze v2. Le os CSVs em /dados (pasta montada SOMENTE LEITURA no container).
+-- TRUNCATE so nas tabelas de bronze_v2: o schema bronze (v1) nao e citado aqui.
+
+BEGIN;
+
+TRUNCATE TABLE bronze_v2.filiais_pe, bronze_v2.consumo_cmv, bronze_v2.desperdicio_rdc216, bronze_v2.processamento_proteinas, bronze_v2.requisicoes_compras, bronze_v2.cardapios_faturamento, bronze_v2.estoque_lotes, bronze_v2.termometria_rdc216;
+
+\copy bronze_v2.filiais_pe (id_filial,codigo_unidade,nome_unidade,regiao,cidade,uf,tipo_operacao,capacidade_refeicoes_dia,meta_cmv_percentual,responsavel_tecnica,status_operacional,codigo_erp_unidade,segmento_uan,preco_contrato_pax_reais,recebe_transporte_hotbox) FROM '/dados/gastrocore_filiais_pe.csv' WITH (FORMAT CSV, HEADER TRUE, ENCODING 'UTF8');
+\copy bronze_v2.consumo_cmv (id_consumo,data_competencia,id_filial,nome_filial,categoria_insumo,nome_insumo,qtd_prevista_kg,qtd_real_kg,custo_unitario_kg,cmv_orcado_reais,cmv_realizado_reais,desvio_cmv_reais,desvio_cmv_percentual,classificacao_abc,fator_correcao_teorico,fator_correcao_real,motivo_desvio,codigo_erp_unidade,turno,faturamento_turno_reais,cmv_percentual_realizado) FROM '/dados/gastrocore_consumo_cmv.csv' WITH (FORMAT CSV, HEADER TRUE, ENCODING 'UTF8');
+\copy bronze_v2.desperdicio_rdc216 (id_registro,data_registro,id_filial,nome_filial,turno,tipo_descarte,peso_kg,custo_estimado_reais,refeicoes_produzidas_pax,resto_ingesta_por_pax_gramas,temp_afericao_celsius,status_sanitario,motivo_declarado,codigo_erp_unidade,refeicoes_servidas_pax,nome_prato,causa_padronizada,houve_transporte,qtd_cubas_gn,grupo_alimentar) FROM '/dados/gastrocore_desperdicio_rdc216.csv' WITH (FORMAT CSV, HEADER TRUE, ENCODING 'UTF8');
+\copy bronze_v2.processamento_proteinas (data_processamento,unidade_codigo,turno,tipo_proteina,nome_proteina,peso_bruto_kg,peso_pos_descong_kg,apara_kg,rejeito_kg,peso_limpo_kg,perda_total_kg,perda_pct,fator_correcao_real,limite_perda_pct,status_perda,id_filial,nome_filial,fornecedor,lote) FROM '/dados/gastrocore_processamento_proteinas.csv' WITH (FORMAT CSV, HEADER TRUE, ENCODING 'UTF8');
+\copy bronze_v2.requisicoes_compras (tipo_movimento,data_solicitacao,unidade_codigo,turno,categoria_item,nome_item,unidade_medida,saldo_estoque,qtd_solicitada,qtd_entregue,qtd_pendente,valor_unit_estimado,valor_total_estimado,id_filial,nome_filial,estoque_minimo,lote,data_validade,capacidade_embalagem_desc) FROM '/dados/gastrocore_requisicoes_compras.csv' WITH (FORMAT CSV, HEADER TRUE, ENCODING 'UTF8');
+\copy bronze_v2.cardapios_faturamento (id_cardapio,data_competencia,dia_semana,id_filial,codigo_erp_unidade,nome_filial,segmento_uan,turno,prato_principal,guarnicao,salada,sobremesa,pax_previsto,pax_servido,preco_contrato_pax_reais,faturamento_previsto_reais,faturamento_real_reais,custo_total_realizado_reais,cmv_percentual,margem_bruta_percentual,semaforo_cmv,semaforo_margem) FROM '/dados/gastrocore_cardapios_faturamento.csv' WITH (FORMAT CSV, HEADER TRUE, ENCODING 'UTF8');
+\copy bronze_v2.estoque_lotes (id_lote,id_filial,codigo_erp_unidade,nome_filial,categoria_item,nome_item,unidade_medida,capacidade_embalagem_desc,lote,fornecedor,data_recebimento,data_validade,dias_para_vencer,saldo_lote,estoque_minimo,custo_unitario_reais,valor_total_lote_reais,status_estoque) FROM '/dados/gastrocore_estoque_lotes.csv' WITH (FORMAT CSV, HEADER TRUE, ENCODING 'UTF8');
+\copy bronze_v2.termometria_rdc216 (id_afericao,data_registro,hora_afericao,id_filial,codigo_erp_unidade,nome_filial,turno,equipamento,cadeia_termica,houve_transporte,tempo_rota_min,temperatura_celsius,limite_referencia,conforme_rdc216,acao_corretiva) FROM '/dados/gastrocore_termometria_rdc216.csv' WITH (FORMAT CSV, HEADER TRUE, ENCODING 'UTF8');
+
+COMMIT;
