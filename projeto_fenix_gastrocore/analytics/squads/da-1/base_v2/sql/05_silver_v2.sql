@@ -10,7 +10,10 @@
 --  R7 classificacao_abc: 'Curva A' | 'Curva B' | 'Curva C' (aceita 'a', 'B', 'curva c'); outro valor fica como veio
 --  R8 duplicatas integralmente identicas sao removidas (SELECT DISTINCT; mesma politica da Silver v1). Nada mais e removido.
 --  Valores negativos, zeros, outliers e codigos divergentes FICAM: quem sinaliza e o Quality Gate.
--- Idempotente: cada tabela de silver_v2 e recriada (DROP + CREATE) dentro de uma unica transacao.
+-- Recarga transacional: staging temporaria e DELETE + INSERT.
+-- Preserva as tabelas existentes e suas views dependentes.
+-- Estruturas incompativeis interrompem a transacao.
+-- Idempotencia operacional desconsidera _processed_at.
 
 BEGIN;
 CREATE SCHEMA IF NOT EXISTS silver_v2;
@@ -47,8 +50,8 @@ CREATE OR REPLACE FUNCTION silver_v2.f_abc(x text) RETURNS text LANGUAGE sql IMM
   SELECT CASE WHEN upper(silver_v2.f_txt(x)) ~ '^(CURVA )?[ABC]$' THEN 'Curva ' || right(upper(silver_v2.f_txt(x)),1)
               ELSE silver_v2.f_txt(x) END $$;
 
-DROP TABLE IF EXISTS silver_v2.filiais_pe;
-CREATE TABLE silver_v2.filiais_pe AS
+-- Preparacao transacional: filiais_pe
+CREATE TEMP TABLE stg_filiais_pe ON COMMIT DROP AS
 SELECT d.*, 'gastrocore_filiais_pe.csv'::text AS _source_file, now() AS _processed_at
 FROM (SELECT DISTINCT
     silver_v2.f_int(id_filial)::integer AS id_filial,
@@ -68,8 +71,53 @@ FROM (SELECT DISTINCT
     silver_v2.f_bool(recebe_transporte_hotbox)::boolean AS recebe_transporte_hotbox
   FROM bronze_v2.filiais_pe) d;
 
-DROP TABLE IF EXISTS silver_v2.consumo_cmv;
-CREATE TABLE silver_v2.consumo_cmv AS
+CREATE TABLE IF NOT EXISTS silver_v2.filiais_pe
+(LIKE pg_temp.stg_filiais_pe INCLUDING ALL);
+
+-- Confere nomes, ordem e tipos antes da recarga.
+DO $check$
+BEGIN
+    IF EXISTS (
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.filiais_pe'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_filiais_pe'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+        UNION ALL
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_filiais_pe'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.filiais_pe'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+    ) THEN
+        RAISE EXCEPTION
+            'Estrutura incompativel: silver_v2.filiais_pe';
+    END IF;
+END
+$check$;
+
+LOCK TABLE silver_v2.filiais_pe IN ACCESS EXCLUSIVE MODE;
+
+DELETE FROM silver_v2.filiais_pe;
+
+INSERT INTO silver_v2.filiais_pe
+SELECT * FROM pg_temp.stg_filiais_pe;
+
+
+-- Preparacao transacional: consumo_cmv
+CREATE TEMP TABLE stg_consumo_cmv ON COMMIT DROP AS
 SELECT d.*, 'gastrocore_consumo_cmv.csv'::text AS _source_file, now() AS _processed_at
 FROM (SELECT DISTINCT
     silver_v2.f_int(id_consumo)::integer AS id_consumo,
@@ -95,8 +143,53 @@ FROM (SELECT DISTINCT
     silver_v2.f_num(cmv_percentual_realizado)::numeric AS cmv_percentual_realizado
   FROM bronze_v2.consumo_cmv) d;
 
-DROP TABLE IF EXISTS silver_v2.desperdicio_rdc216;
-CREATE TABLE silver_v2.desperdicio_rdc216 AS
+CREATE TABLE IF NOT EXISTS silver_v2.consumo_cmv
+(LIKE pg_temp.stg_consumo_cmv INCLUDING ALL);
+
+-- Confere nomes, ordem e tipos antes da recarga.
+DO $check$
+BEGIN
+    IF EXISTS (
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.consumo_cmv'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_consumo_cmv'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+        UNION ALL
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_consumo_cmv'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.consumo_cmv'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+    ) THEN
+        RAISE EXCEPTION
+            'Estrutura incompativel: silver_v2.consumo_cmv';
+    END IF;
+END
+$check$;
+
+LOCK TABLE silver_v2.consumo_cmv IN ACCESS EXCLUSIVE MODE;
+
+DELETE FROM silver_v2.consumo_cmv;
+
+INSERT INTO silver_v2.consumo_cmv
+SELECT * FROM pg_temp.stg_consumo_cmv;
+
+
+-- Preparacao transacional: desperdicio_rdc216
+CREATE TEMP TABLE stg_desperdicio_rdc216 ON COMMIT DROP AS
 SELECT d.*, 'gastrocore_desperdicio_rdc216.csv'::text AS _source_file, now() AS _processed_at
 FROM (SELECT DISTINCT
     silver_v2.f_int(id_registro)::integer AS id_registro,
@@ -121,8 +214,53 @@ FROM (SELECT DISTINCT
     silver_v2.f_txt(grupo_alimentar)::text AS grupo_alimentar
   FROM bronze_v2.desperdicio_rdc216) d;
 
-DROP TABLE IF EXISTS silver_v2.processamento_proteinas;
-CREATE TABLE silver_v2.processamento_proteinas AS
+CREATE TABLE IF NOT EXISTS silver_v2.desperdicio_rdc216
+(LIKE pg_temp.stg_desperdicio_rdc216 INCLUDING ALL);
+
+-- Confere nomes, ordem e tipos antes da recarga.
+DO $check$
+BEGIN
+    IF EXISTS (
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.desperdicio_rdc216'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_desperdicio_rdc216'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+        UNION ALL
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_desperdicio_rdc216'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.desperdicio_rdc216'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+    ) THEN
+        RAISE EXCEPTION
+            'Estrutura incompativel: silver_v2.desperdicio_rdc216';
+    END IF;
+END
+$check$;
+
+LOCK TABLE silver_v2.desperdicio_rdc216 IN ACCESS EXCLUSIVE MODE;
+
+DELETE FROM silver_v2.desperdicio_rdc216;
+
+INSERT INTO silver_v2.desperdicio_rdc216
+SELECT * FROM pg_temp.stg_desperdicio_rdc216;
+
+
+-- Preparacao transacional: processamento_proteinas
+CREATE TEMP TABLE stg_processamento_proteinas ON COMMIT DROP AS
 SELECT d.*, 'gastrocore_processamento_proteinas.csv'::text AS _source_file, now() AS _processed_at
 FROM (SELECT DISTINCT
     silver_v2.f_data(data_processamento)::date AS data_processamento,
@@ -146,8 +284,53 @@ FROM (SELECT DISTINCT
     silver_v2.f_txt(lote)::text AS lote
   FROM bronze_v2.processamento_proteinas) d;
 
-DROP TABLE IF EXISTS silver_v2.requisicoes_compras;
-CREATE TABLE silver_v2.requisicoes_compras AS
+CREATE TABLE IF NOT EXISTS silver_v2.processamento_proteinas
+(LIKE pg_temp.stg_processamento_proteinas INCLUDING ALL);
+
+-- Confere nomes, ordem e tipos antes da recarga.
+DO $check$
+BEGIN
+    IF EXISTS (
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.processamento_proteinas'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_processamento_proteinas'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+        UNION ALL
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_processamento_proteinas'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.processamento_proteinas'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+    ) THEN
+        RAISE EXCEPTION
+            'Estrutura incompativel: silver_v2.processamento_proteinas';
+    END IF;
+END
+$check$;
+
+LOCK TABLE silver_v2.processamento_proteinas IN ACCESS EXCLUSIVE MODE;
+
+DELETE FROM silver_v2.processamento_proteinas;
+
+INSERT INTO silver_v2.processamento_proteinas
+SELECT * FROM pg_temp.stg_processamento_proteinas;
+
+
+-- Preparacao transacional: requisicoes_compras
+CREATE TEMP TABLE stg_requisicoes_compras ON COMMIT DROP AS
 SELECT d.*, 'gastrocore_requisicoes_compras.csv'::text AS _source_file, now() AS _processed_at
 FROM (SELECT DISTINCT
     silver_v2.f_txt(tipo_movimento)::text AS tipo_movimento,
@@ -171,8 +354,53 @@ FROM (SELECT DISTINCT
     silver_v2.f_txt(capacidade_embalagem_desc)::text AS capacidade_embalagem_desc
   FROM bronze_v2.requisicoes_compras) d;
 
-DROP TABLE IF EXISTS silver_v2.cardapios_faturamento;
-CREATE TABLE silver_v2.cardapios_faturamento AS
+CREATE TABLE IF NOT EXISTS silver_v2.requisicoes_compras
+(LIKE pg_temp.stg_requisicoes_compras INCLUDING ALL);
+
+-- Confere nomes, ordem e tipos antes da recarga.
+DO $check$
+BEGIN
+    IF EXISTS (
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.requisicoes_compras'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_requisicoes_compras'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+        UNION ALL
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_requisicoes_compras'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.requisicoes_compras'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+    ) THEN
+        RAISE EXCEPTION
+            'Estrutura incompativel: silver_v2.requisicoes_compras';
+    END IF;
+END
+$check$;
+
+LOCK TABLE silver_v2.requisicoes_compras IN ACCESS EXCLUSIVE MODE;
+
+DELETE FROM silver_v2.requisicoes_compras;
+
+INSERT INTO silver_v2.requisicoes_compras
+SELECT * FROM pg_temp.stg_requisicoes_compras;
+
+
+-- Preparacao transacional: cardapios_faturamento
+CREATE TEMP TABLE stg_cardapios_faturamento ON COMMIT DROP AS
 SELECT d.*, 'gastrocore_cardapios_faturamento.csv'::text AS _source_file, now() AS _processed_at
 FROM (SELECT DISTINCT
     silver_v2.f_int(id_cardapio)::integer AS id_cardapio,
@@ -199,8 +427,53 @@ FROM (SELECT DISTINCT
     silver_v2.f_txt(semaforo_margem)::text AS semaforo_margem
   FROM bronze_v2.cardapios_faturamento) d;
 
-DROP TABLE IF EXISTS silver_v2.estoque_lotes;
-CREATE TABLE silver_v2.estoque_lotes AS
+CREATE TABLE IF NOT EXISTS silver_v2.cardapios_faturamento
+(LIKE pg_temp.stg_cardapios_faturamento INCLUDING ALL);
+
+-- Confere nomes, ordem e tipos antes da recarga.
+DO $check$
+BEGIN
+    IF EXISTS (
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.cardapios_faturamento'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_cardapios_faturamento'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+        UNION ALL
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_cardapios_faturamento'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.cardapios_faturamento'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+    ) THEN
+        RAISE EXCEPTION
+            'Estrutura incompativel: silver_v2.cardapios_faturamento';
+    END IF;
+END
+$check$;
+
+LOCK TABLE silver_v2.cardapios_faturamento IN ACCESS EXCLUSIVE MODE;
+
+DELETE FROM silver_v2.cardapios_faturamento;
+
+INSERT INTO silver_v2.cardapios_faturamento
+SELECT * FROM pg_temp.stg_cardapios_faturamento;
+
+
+-- Preparacao transacional: estoque_lotes
+CREATE TEMP TABLE stg_estoque_lotes ON COMMIT DROP AS
 SELECT d.*, 'gastrocore_estoque_lotes.csv'::text AS _source_file, now() AS _processed_at
 FROM (SELECT DISTINCT
     silver_v2.f_txt(id_lote)::text AS id_lote,
@@ -223,8 +496,53 @@ FROM (SELECT DISTINCT
     silver_v2.f_txt(status_estoque)::text AS status_estoque
   FROM bronze_v2.estoque_lotes) d;
 
-DROP TABLE IF EXISTS silver_v2.termometria_rdc216;
-CREATE TABLE silver_v2.termometria_rdc216 AS
+CREATE TABLE IF NOT EXISTS silver_v2.estoque_lotes
+(LIKE pg_temp.stg_estoque_lotes INCLUDING ALL);
+
+-- Confere nomes, ordem e tipos antes da recarga.
+DO $check$
+BEGIN
+    IF EXISTS (
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.estoque_lotes'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_estoque_lotes'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+        UNION ALL
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_estoque_lotes'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.estoque_lotes'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+    ) THEN
+        RAISE EXCEPTION
+            'Estrutura incompativel: silver_v2.estoque_lotes';
+    END IF;
+END
+$check$;
+
+LOCK TABLE silver_v2.estoque_lotes IN ACCESS EXCLUSIVE MODE;
+
+DELETE FROM silver_v2.estoque_lotes;
+
+INSERT INTO silver_v2.estoque_lotes
+SELECT * FROM pg_temp.stg_estoque_lotes;
+
+
+-- Preparacao transacional: termometria_rdc216
+CREATE TEMP TABLE stg_termometria_rdc216 ON COMMIT DROP AS
 SELECT d.*, 'gastrocore_termometria_rdc216.csv'::text AS _source_file, now() AS _processed_at
 FROM (SELECT DISTINCT
     silver_v2.f_int(id_afericao)::integer AS id_afericao,
@@ -243,5 +561,50 @@ FROM (SELECT DISTINCT
     silver_v2.f_bool(conforme_rdc216)::boolean AS conforme_rdc216,
     silver_v2.f_txt(acao_corretiva)::text AS acao_corretiva
   FROM bronze_v2.termometria_rdc216) d;
+
+CREATE TABLE IF NOT EXISTS silver_v2.termometria_rdc216
+(LIKE pg_temp.stg_termometria_rdc216 INCLUDING ALL);
+
+-- Confere nomes, ordem e tipos antes da recarga.
+DO $check$
+BEGIN
+    IF EXISTS (
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.termometria_rdc216'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_termometria_rdc216'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+        UNION ALL
+        (
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'pg_temp.stg_termometria_rdc216'::regclass
+              AND attnum > 0 AND NOT attisdropped
+            EXCEPT
+            SELECT attnum, attname, atttypid, atttypmod
+            FROM pg_attribute
+            WHERE attrelid = 'silver_v2.termometria_rdc216'::regclass
+              AND attnum > 0 AND NOT attisdropped
+        )
+    ) THEN
+        RAISE EXCEPTION
+            'Estrutura incompativel: silver_v2.termometria_rdc216';
+    END IF;
+END
+$check$;
+
+LOCK TABLE silver_v2.termometria_rdc216 IN ACCESS EXCLUSIVE MODE;
+
+DELETE FROM silver_v2.termometria_rdc216;
+
+INSERT INTO silver_v2.termometria_rdc216
+SELECT * FROM pg_temp.stg_termometria_rdc216;
+
 
 COMMIT;

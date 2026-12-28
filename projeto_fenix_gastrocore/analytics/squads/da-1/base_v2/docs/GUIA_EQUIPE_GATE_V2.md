@@ -120,35 +120,44 @@ O que é o `id_registro` em cada tabela:
 
 ## 5. O que fazer com cada severidade
 
-| Severidade | O que fazer | O que **não** fazer |
-|---|---|---|
-| **ERRO** | Excluir as linhas na camada de análise (Gold ou view do Power BI) e registrar numerador e denominador da tabela usada. Levar a lista à CESIC como achado de qualidade | Corrigir o valor (trocar −3,7 por 3,7, 712 por 71,2 etc.), apagar da Bronze ou da Silver |
-| **ALERTA** | Avaliar caso a caso, com o dono do indicador, se a linha entra no cálculo. Registrar a decisão | Excluir tudo em bloco sem olhar; imputar o valor ausente |
-| **INFO** | Conhecer e documentar. Não exclui a linha | Somar unidades diferentes (UN e GL) sem conversão |
+Politica interna RN03 - tratamento conforme a finalidade
+de cada indicador. A Bronze e a Silver permanecem preservadas.
 
-Exemplo de consulta que deixa de fora as linhas com ERRO, sem alterar nada (pode virar view na Gold, se os donos da Gold aprovarem):
+| Severidade | Tratamento analitico |
+|---|---|
+| **ERRO** | Segregar o campo ou registro quando comprometer a validade do indicador. Preservar os demais valores validos quando metodologicamente justificavel. |
+| **ALERTA** | Avaliar conforme a regra de negocio e documentar a decisao. |
+| **INFO** | Sinalizar e documentar, sem exclusao automatica. |
 
-```sql
-SELECT d.*
-FROM silver_v2.desperdicio_rdc216 d
-WHERE NOT EXISTS (
-  SELECT 1 FROM silver_v2.quality_issues q
-  WHERE q.tabela = 'desperdicio_rdc216'
-    AND q.severidade = 'ERRO'
-    AND q.id_registro = d.id_registro::text
-);
--- Resultado esperado: 4.855 linhas (4.860 − 5).
--- Em processamento_proteinas, compare com coalesce(p.lote, p.data_processamento::text): 430 linhas (436 − 6).
-```
+### Aplicacao por indicador
 
-**Atenção:** excluir a linha inteira tira dela **todas** as colunas. Por exemplo, a linha de desperdício com temperatura de 712 °C também tem peso e custo, que saem dos totais de desperdício. Por isso o numerador e o denominador precisam aparecer junto do indicador ("calculado sobre 4.855 de 4.860 registros; 5 excluídos por ERRO do Gate").
+- Temperatura invalida: excluir da avaliacao termica,
+  sem descartar automaticamente peso e custo validos.
+- Quantidade negativa: segregar dos calculos de consumo
+  fisico e previsao que dependem dessa quantidade.
+- Fator de correcao invalido: segregar dos indicadores
+  que dependem desse fator.
+- Curva ABC do CMV realizado: preservar os valores
+  financeiros informados, sinalizando inconsistencias.
+- Estoque: excluir lotes vencidos do saldo utilizavel
+  e segregar saldos e datas inconsistentes.
+- G06: ausencia nao equivale a zero.
+- G08, G13, G15 e G17: documentar a escolha entre
+  valores informados e recalculados.
+- G20: documentar a fonte de PAX adotada e as divergencias.
+- G11 e G18: nao somar unidades incompativeis.
 
-Para os ALERTA, um caminho prático:
+A exclusao integral de uma linha somente deve ocorrer
+quando necessaria para a validade do indicador.
 
-1. G06 (nulos): a linha sai só dos cálculos que precisam do campo vazio. Ausente é desconhecido, não zero.
-2. G11 e G18 (INFO): não excluem nada.
-3. G08, G13, G15, G17 (contas que não fecham): decidir se o indicador usa o campo informado ou o recalculado e registrar a escolha.
-4. G20 (PAX): é a base do g/PAX. Decidir com o Gustavo qual fonte de PAX vale (cardápio ou desperdício) antes de calcular o indicador, e levar a divergência à CESIC.
+Registrar regra aplicada, registros afetados, numerador,
+denominador e limitacoes, quando pertinentes.
+
+O Quality Gate permanece inalterado: as ocorrencias
+continuam registradas em silver_v2.quality_issues.
+
+Esta politica representa alinhamento tecnico interno,
+sem implicar homologacao formal pela CESIC.
 
 ## 6. Se os seus números forem diferentes de 36 / 49 / 12
 
