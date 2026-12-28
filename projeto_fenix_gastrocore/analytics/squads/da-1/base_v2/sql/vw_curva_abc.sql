@@ -1,9 +1,11 @@
+CREATE SCHEMA IF NOT EXISTS analytics;
+
 -- Issue #29 | S3-06 | Fenix GastroCore | 2026-12-28
 -- Fonte: silver_v2.consumo_cmv. Classificacao global por insumo.
 -- Executar via psql -v ON_ERROR_STOP=1 -f <arquivo>.
--- Instalacao inicial: nao sobrescreve objetos existentes.
-BEGIN;
-CREATE VIEW analytics.vw_curva_abc AS
+-- Instalacao idempotente: preserva objetos compativeis.
+
+CREATE OR REPLACE VIEW analytics.vw_curva_abc AS
 WITH insumos AS (
     SELECT nome_insumo, COUNT(*) AS total_lancamentos,
            SUM(cmv_realizado_reais)::numeric AS cmv_realizado_reais
@@ -23,7 +25,7 @@ SELECT posicao, nome_insumo, total_lancamentos, cmv_realizado_reais,
             WHEN cmv_acumulado_reais <= cmv_total_reais * 0.95 THEN 'B'
             ELSE 'C' END AS classificacao_abc_calculada
 FROM acumulados;
-CREATE VIEW analytics.vw_curva_abc_divergencias AS
+CREATE OR REPLACE VIEW analytics.vw_curva_abc_divergencias AS
 SELECT c.id_consumo, c.data_competencia, c.id_filial, c.turno, c.nome_insumo,
        c.classificacao_abc AS classificacao_abc_origem,
        a.classificacao_abc_calculada, c.cmv_realizado_reais
@@ -34,4 +36,3 @@ COMMENT ON VIEW analytics.vw_curva_abc IS
 'Issue 29 - S3-06. Curva ABC do CMV realizado por insumo, base v2, acumulado posterior 80/15/5.';
 COMMENT ON VIEW analytics.vw_curva_abc_divergencias IS
 'Issue 29 - S3-06. Auditoria dos lancamentos divergentes entre a classificacao ABC original e a recalculada.';
-COMMIT;
