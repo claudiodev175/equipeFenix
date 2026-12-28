@@ -23,11 +23,11 @@ Referência inferida 14/12/2026 (128/130 registros concordam). Validade igual à
 
 ## Bloqueios e aceite
 
-0/60 correspondências diretas insumo/filial entre fontes. P06 parcialmente superada pela presença da tabela de lotes, resolução formal não comprovada. De-para, unidades, referência temporal e escopo atualizado pendentes de confirmação. Não integrar, não estimar compras, não encerrar issue. Nenhuma alteração Bronze/Silver.
+Diagnóstico inicial: 0/60 correspondências diretas por nome e filial. A integração provisória posterior foi autorizada internamente apenas para arroz e feijão em KG. P06 tecnicamente encaminhada quanto à fonte de estoque, sem homologação formal. Não estimar compras automaticamente. Nenhuma alteração Bronze/Silver.
 
 ## Instalação e testes
 
-Executar os dois scripts CREATE VIEW e o script de testes em uma única transação psql com ON_ERROR_STOP e --single-transaction. CREATE VIEW sem OR REPLACE protege objetos existentes. Testes de regressão específicos da base auditada, não reexecutam o backtest. Resultados de instalação ainda pendentes; scripts preparados, não executados no PostgreSQL local do responsável. Não publicar sem autorização.
+As views utilizam CREATE OR REPLACE VIEW. Executar os testes pelo instalador integrado após a integração dos PRs. A transação é controlada pelo próprio executor, com ON_ERROR_STOP. Duas instalações foram aprovadas no PostgreSQL isolado. Os testes são específicos da base auditada e não reexecutam o backtest.
 
 
 ## Evidencias da instalacao local
@@ -73,3 +73,53 @@ atualizados e a homologacao pela CESIC permanecem pendentes.
 
 Esta entrega e parcial e nao implica encerramento da
 Issue #31.
+## Complementacao tecnica - 28/12/2026
+
+Esta secao atualiza o status das evidencias anteriores.
+As anotacoes historicas de pendencias devem ser
+interpretadas conforme a etapa em que foram registradas.
+
+As views vw_previsao_sazonal e vw_estoque_utilizavel
+ja foram instaladas e validadas no PostgreSQL local.
+
+A complementacao acrescenta:
+
+- analytics.vw_depara_insumos
+- analytics.vw_previsao_estoque_integrada
+
+A validacao controlada das novas views apresentou
+17 de 17 verificacoes aprovadas, incluindo idempotencia.
+
+Foram preservados 420 grupos sazonais, dos quais 70
+possuem integracao provisoria de estoque em KG.
+
+O saldo integrado corresponde a 2036,00 kg de arroz
+e feijao, sem duplicacao entre dias da semana.
+
+A P06 foi resolvida internamente quanto a definicao
+da fonte de estoque e validade, sem homologacao CESIC.
+
+A documentacao complementar, as evidencias e as
+limitacoes encontram-se em:
+
+[S3_08_INTEGRACAO_ESTOQUE_V2.md](S3_08_INTEGRACAO_ESTOQUE_V2.md)
+
+A Issue #31 continua aberta, com cobertura parcial
+das equivalencias e homologacao externa nao realizada.
+
+## Atualizacao tecnica - Pacote 02
+
+As views de previsao e estoque utilizam
+CREATE OR REPLACE VIEW.
+
+Os testes booleanos integram o executor
+sql/09_instalar_validar_views_v2.sql.
+
+A integracao provisoria de arroz e feijao foi
+validada internamente, restrita a KG.
+
+As limitacoes de equivalencia, validade e
+representatividade historica permanecem.
+
+O saldo de estoque nao deve ser somado entre
+dias da semana.

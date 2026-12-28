@@ -1,6 +1,8 @@
+CREATE SCHEMA IF NOT EXISTS analytics;
+
 -- S3-08 / #31 | 2026-12-28 | Base v2 | Previsao condicional em kg.
--- Executar em transacao conjunta com estoque e testes. Nao substitui views existentes.
-CREATE VIEW analytics.vw_previsao_sazonal AS
+-- Executar em transacao conjunta com estoque e testes. Instalacao idempotente.
+CREATE OR REPLACE VIEW analytics.vw_previsao_sazonal AS
 WITH diario AS (
  SELECT id_filial, nome_insumo, data_competencia,
         SUM(qtd_real_kg) AS consumo_kg,

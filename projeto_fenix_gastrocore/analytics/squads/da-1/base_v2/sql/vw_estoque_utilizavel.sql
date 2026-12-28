@@ -1,5 +1,7 @@
+CREATE SCHEMA IF NOT EXISTS analytics;
+
 -- S3-08 / #31 | 2026-12-28 | Snapshot candidato de 2026-12-14.
-CREATE VIEW analytics.vw_estoque_utilizavel AS
+CREATE OR REPLACE VIEW analytics.vw_estoque_utilizavel AS
 WITH classificados AS (
  SELECT e.*, DATE '2026-12-14' AS data_referencia,
         data_validade - DATE '2026-12-14' AS dias_recalculados,
