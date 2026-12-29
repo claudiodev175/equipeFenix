@@ -4,7 +4,7 @@
 
 **Data:** 28/12/2026
 
-**Situação:** implementação e regressão validadas em PostgreSQL isolado; publicação das correções e homologação CESIC pendentes.
+**Situação:** implementação e regressão validadas em PostgreSQL isolado; artefatos versionados no commit-base `e5014bf` da consolidação do PR #45. A publicação das novas correções documentais e a homologação pela CESIC permanecem pendentes.
 
 ## 1. Objetivo
 Classificar os insumos pelo CMV realizado acumulado e identificar divergências com a classificação de origem, conciliando 100% do valor financeiro.

@@ -104,3 +104,46 @@ O rollback das views foi confirmado.
 
 A integracao continua experimental e nao
 representa homologacao das equivalencias.
+
+
+## Reconciliação Power BI e prevenção de agregações indevidas - 29/12/2026
+
+Validação técnica local entre PostgreSQL e Power BI Desktop.
+Data de referência do estoque: 14/12/2026.
+
+- Cinco filiais, doze insumos e sete dias da semana reconciliados.
+- Vinte comparações por filial aprovadas, sem divergências.
+- 420 linhas integradas, sendo 70 com integração provisória.
+- Dez pares válidos de filial/insumo/data de referência.
+- Arroz Parboilizado Tipo 1: 1.056,00 KG.
+- Feijão Carioca Selecionado: 980,00 KG.
+- Demais dez insumos: NULL/BLANK, sem integração válida.
+- Soma bruta indevida: 14.252,00 KG.
+- Saldo deduplicado: 2.036,00 KG.
+- Fator de duplicação: 7.
+- Zero candidatos compartilhados entre insumos.
+- Zero pares com múltiplos candidatos.
+- Zero registros incompletos entre as linhas integradas válidas.
+
+| Medida reconciliada | Resultado |
+|---|---:|
+| Estoque Utilizável KG | 5.425,00 |
+| Estoque Utilizável UN | 695,20 |
+| Estoque Utilizável GL | 60,30 |
+| Estoque Integrado Provisório KG | 2.036,00 |
+
+Proteções confirmadas por consulta de metadados DAX:
+
+- vw_estoque_utilizavel[saldo_utilizavel]:
+  IsHidden=True; SummarizeBy=None.
+- vw_previsao_estoque_integrada[saldo_estoque_candidato_kg]:
+  IsHidden=True; SummarizeBy=None.
+- As quatro medidas originais foram preservadas e reconciliadas.
+
+O estoque integrado é não aditivo entre dias da semana.
+A ocultação constitui proteção preventiva de uso, não
+controle de segurança.
+
+A entrega permanece parcial e provisória, sem autorização
+para estimativas automáticas de compras, encerramento da
+Issue #31 ou declaração de homologação pela CESIC.

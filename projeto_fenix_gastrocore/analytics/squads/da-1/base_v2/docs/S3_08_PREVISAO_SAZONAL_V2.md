@@ -65,11 +65,9 @@ das duas views e os resultados esperados.
 A integridade da Silver foi conferida por contagem de
 registros, sem comparacao integral dos valores.
 
-A integracao entre previsao e estoque permanece bloqueada
-pela ausencia de equivalencias validadas entre os insumos.
+Na instalação inicial das duas views, a integração permanecia bloqueada. A complementação posterior estabeleceu integração provisória de cobertura parcial. A validação formal das equivalências continua pendente.
 
-A resolucao formal da P06, o alinhamento dos criterios
-atualizados e a homologacao pela CESIC permanecem pendentes.
+A resolução interna da P06, quanto à definição da fonte de estoque e à validade, está registrada na complementação técnica abaixo. A confirmação formal da P06 e dos critérios atualizados, bem como a homologação pela CESIC, permanecem pendentes.
 
 Esta entrega e parcial e nao implica encerramento da
 Issue #31.
