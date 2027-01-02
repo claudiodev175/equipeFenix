@@ -167,3 +167,19 @@ Não houve alteração de Bronze/Silver nesta atualização documental.
 **Status atualizado:** validação técnica local concluída no escopo
 descrito, com homologação formal e publicação das novas correções
 documentais pendentes.
+
+## Complemento técnico de 02/01/2027 — Gold v2 e S3-07
+
+| Escopo | Referência em analytics/squads/da-1/base_v2 | Situação |
+|---|---|---|
+| Duas dimensões, três fatos e três views | docs/GOLD_V2.md e evidencias/ | Instalação histórica local documentada |
+| Sincronização Silver → Gold | manutencao_gold_v2/ e evidencias/SIMULACAO_GOLD_V2.md | Laboratório e simulação com reversão. Sem aplicação definitiva |
+| S3-07, Issue #30 | docs/S3_07_ANOMALIAS_ZSCORE_V2.md | View local validada anteriormente. Integração Power BI aprovada localmente. Regressão consolidada não reexecutada como arquivo independente |
+
+A homologação da CESIC continua pendente. Os novos campos do dicionário registram tipos do PostgreSQL e descrições propostas. Perfis quantitativos e aprovação da equipe ficam em branco.
+
+Evidências de suporte para revisão interna
+
+- [Dimensões, fatos, views e registros de instalação](../analytics/squads/da-1/base_v2/docs/GOLD_V2.md).
+- [Laboratório aprovado](../analytics/squads/da-1/base_v2/manutencao_gold_v2/resultado_testes.txt) e [simulação aprovada](../analytics/squads/da-1/base_v2/evidencias/SIMULACAO_GOLD_V2.md) em 02/01/2027. No banco vigente, 12.785 registros reconciliados, zero diferenças, ROLLBACK e cinco hashes SHA-256 preservados. Sem execução em modo aplicar. Acionamento manual.
+- [S3-07 e evidências de integração](../analytics/squads/da-1/base_v2/docs/S3_07_ANOMALIAS_ZSCORE_V2.md). As contagens pertencem ao snapshot de 01/01/2027. O aceite local não encerra formalmente a Issue #30 nem substitui a homologação CESIC.

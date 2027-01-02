@@ -81,3 +81,15 @@ A comparacao desconsidera o metadado _processed_at.
 [Evidencias da validacao](evidencias/VALIDACAO_PACOTE01_PR45.md)
 
 Aprovacao tecnica interna, sem homologacao CESIC.
+
+## Gold v2 e Sprint 3
+
+Consulte a [arquitetura e ordem de uso](docs/GOLD_V2.md), a [S3-07](docs/S3_07_ANOMALIAS_ZSCORE_V2.md) e o [procedimento de manutenção](manutencao_gold_v2/README.md). A instalação inicial e a atualização de tabelas existentes são operações distintas. Não reinstalar as estruturas no banco vigente.
+
+### Sequência de uso
+
+1. **Instalação inicial.** Apenas em ambiente novo e autorizado, concluir Bronze, Silver e Gate. Instalar as seis views do [Pacote 03](sql/09_instalar_validar_views_v2.sql). Para o lote histórico compatível, seguir [01 — dimensões e fatos](sql/gold_v2/01_instalar_gold_v2.sql), [02 — CMV](sql/gold_v2/02_vw_cmv_desvio.sql), [03 — desperdício](sql/gold_v2/03_vw_rdc216_desperdicio.sql) e [04 — termometria](sql/gold_v2/04_vw_rdc216_termometria.sql). A [S3-07](sql/vw_anomalias_zscore.sql) requer 01 a 03 e processamento de proteínas Silver. Respeitar as contagens fixas de aceite do snapshot e nunca reinstalar sobre objetos existentes.
+2. **Manutenção manual.** A recriação completa da Silver pelo script 05 pode ser bloqueada pelas views dependentes. Planejar essa etapa em ambiente isolado antes de nova carga, sem CASCADE. Com a Silver completa e o Gate conferido, usar o [executor](manutencao_gold_v2/executar.sh) em simulação conforme o guia. Conferir o log e as diferenças. Cada aplicação depende de autorização específica. A rotina ainda não está integrada ao pipeline Silver.
+3. **Consumo no Power BI.** Usar as views analíticas existentes com as dimensões compartilhadas. Preservar a Curva ABC histórica global e os vínculos de filial e data das divergências. Não importar cópias das fatos. A S3-07 combina Silver e Gold. Atualizar o consumo apenas com as camadas sincronizadas e preservar os indicadores calculados no PostgreSQL.
+
+A [simulação de 02/01/2027](evidencias/SIMULACAO_GOLD_V2.md) confirmou 12.785 registros sincronizados, nenhuma diferença e ROLLBACK. O [teste de regressão da S3-07](sql/test_vw_anomalias_zscore.sql) documenta o snapshot de 01/01/2027 e não foi reexecutado como arquivo independente.

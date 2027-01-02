@@ -1,0 +1,122 @@
+16.16 (Debian 16.16-1.pgdg13+1)
+Log: ~/.local/state/fenix_gold_v2/20270102T035601Z-simular-JRV7Ux.log
+2027-01-02T03:56:01Z modo=simular container=isolado banco=postgres usuario=postgres
+BEGIN
+SET
+SET
+SET
+LOCK TABLE
+LOCK TABLE
+  banco   | executor |            inicio             | sessao | aplicar 
+----------+----------+-------------------------------+--------+---------
+ postgres | postgres | 2027-01-02 03:56:01.285827+00 |    110 | f
+(1 row)
+
+DO
+SELECT 3
+INSERT 0 3
+dim_unidade linhas_inseridas_ou_alteradas 3
+SELECT 5
+INSERT 0 4
+dim_tempo linhas_inseridas_ou_alteradas 4
+SELECT 2
+DO
+INSERT 0 2
+fato_cmv linhas_inseridas_ou_alteradas 2
+SELECT 2
+DO
+INSERT 0 2
+fato_desperdicio linhas_inseridas_ou_alteradas 2
+SELECT 2
+DO
+INSERT 0 2
+fato_termometria linhas_inseridas_ou_alteradas 2
+SET CONSTRAINTS
+DO
+ROLLBACK
+GOLD_V2_SIMULACAO_OK
+2027-01-02T03:56:01Z psql_rc=0
+OK simulação
+Log: ~/.local/state/fenix_gold_v2/20270102T035601Z-aplicar-NVqZl5.log
+2027-01-02T03:56:01Z modo=aplicar container=isolado banco=postgres usuario=postgres
+BEGIN
+SET
+SET
+SET
+LOCK TABLE
+LOCK TABLE
+  banco   | executor |            inicio             | sessao | aplicar 
+----------+----------+-------------------------------+--------+---------
+ postgres | postgres | 2027-01-02 03:56:01.749344+00 |    124 | t
+(1 row)
+
+DO
+SELECT 3
+INSERT 0 3
+dim_unidade linhas_inseridas_ou_alteradas 3
+SELECT 5
+INSERT 0 4
+dim_tempo linhas_inseridas_ou_alteradas 4
+SELECT 2
+DO
+INSERT 0 2
+fato_cmv linhas_inseridas_ou_alteradas 2
+SELECT 2
+DO
+INSERT 0 2
+fato_desperdicio linhas_inseridas_ou_alteradas 2
+SELECT 2
+DO
+INSERT 0 2
+fato_termometria linhas_inseridas_ou_alteradas 2
+SET CONSTRAINTS
+DO
+COMMIT
+GOLD_V2_COMMIT_OK
+2027-01-02T03:56:01Z psql_rc=0
+OK inclusões, alterações, chaves, granularidade, referências e nulos
+Log: ~/.local/state/fenix_gold_v2/20270102T035602Z-aplicar-jmoRBJ.log
+2027-01-02T03:56:02Z modo=aplicar container=isolado banco=postgres usuario=postgres
+BEGIN
+SET
+SET
+SET
+LOCK TABLE
+LOCK TABLE
+  banco   | executor |            inicio             | sessao | aplicar 
+----------+----------+-------------------------------+--------+---------
+ postgres | postgres | 2027-01-02 03:56:02.558588+00 |    145 | t
+(1 row)
+
+DO
+SELECT 3
+INSERT 0 0
+dim_unidade linhas_inseridas_ou_alteradas 0
+SELECT 5
+INSERT 0 0
+dim_tempo linhas_inseridas_ou_alteradas 0
+SELECT 2
+DO
+INSERT 0 0
+fato_cmv linhas_inseridas_ou_alteradas 0
+SELECT 2
+DO
+INSERT 0 0
+fato_desperdicio linhas_inseridas_ou_alteradas 0
+SELECT 2
+DO
+INSERT 0 0
+fato_termometria linhas_inseridas_ou_alteradas 0
+SET CONSTRAINTS
+DO
+COMMIT
+GOLD_V2_COMMIT_OK
+2027-01-02T03:56:02Z psql_rc=0
+OK idempotência incluindo xmin
+psql:<stdin>:227: ERROR:  fato_cmv: chave ausente ou redução de linhas. Revisar snapshot antes de prosseguir
+OK bloqueio de redução
+psql:<stdin>:371: ERROR:  fato_termometria: dimensão não resolvida
+OK rollback após mudanças em quatro tabelas
+psql:<stdin>:14: ERROR:  could not obtain lock on relation "analytics.dim_unidade"
+
+OK concorrência e preservação das cinco tabelas

@@ -1,0 +1,36 @@
+2027-01-02T04:05:24Z modo=simular container=fenix-gastrocore-db banco=gastrocore usuario=gastrocore
+BEGIN
+SET
+SET
+SET
+LOCK TABLE
+LOCK TABLE
+   banco    |  executor  |            inicio             | sessao | aplicar 
+------------+------------+-------------------------------+--------+---------
+ gastrocore | gastrocore | 2027-01-02 04:05:25.056194+00 |  19888 | f
+(1 row)
+
+DO
+SELECT 5
+INSERT 0 0
+dim_unidade linhas_inseridas_ou_alteradas 0
+SELECT 180
+INSERT 0 0
+dim_tempo linhas_inseridas_ou_alteradas 0
+SELECT 3600
+DO
+INSERT 0 0
+fato_cmv linhas_inseridas_ou_alteradas 0
+SELECT 4860
+DO
+INSERT 0 0
+fato_desperdicio linhas_inseridas_ou_alteradas 0
+SELECT 4140
+DO
+INSERT 0 0
+fato_termometria linhas_inseridas_ou_alteradas 0
+SET CONSTRAINTS
+DO
+ROLLBACK
+GOLD_V2_SIMULACAO_OK
+2027-01-02T04:05:25Z psql_rc=0
