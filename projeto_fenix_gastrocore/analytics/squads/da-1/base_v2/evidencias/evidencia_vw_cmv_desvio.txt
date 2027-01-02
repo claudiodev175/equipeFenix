@@ -1,0 +1,88 @@
+BEGIN
+SET
+SET
+=== 1. VALIDAR PRE-REQUISITOS ===
+DO
+=== 2. CRIAR VIEW CMV DESVIO ===
+CREATE VIEW
+=== 3. DOCUMENTAR VIEW ===
+COMMENT
+COMMENT
+COMMENT
+=== 4. RESULTADO FINANCEIRO GLOBAL ===
+ grupos_cmv | linhas_origem | filiais | insumos | orcado_reais | realizado_reais | desvio_reais | desvio_percentual_global | grupos_em_alerta | grupos_sem_base_comparavel 
+------------+---------------+---------+---------+--------------+-----------------+--------------+--------------------------+------------------+----------------------------
+       3600 |          8640 |       5 |      12 |   7045253.47 |      7587670.86 |    542417.39 |                   7.6990 |              957 |                          0
+(1 row)
+
+=== 5. RECONCILIACAO POR FILIAL ===
+ id_filial |           nome_filial           | grupos_cmv | linhas_origem | orcado_reais | realizado_reais | desvio_reais | desvio_pct | alertas 
+-----------+---------------------------------+------------+---------------+--------------+-----------------+--------------+------------+---------
+         1 | Cozinha Central Recife Antigo   |        720 |          1440 |   2008308.77 |      2163267.39 |    154958.62 |     7.7159 |     217
+         2 | Cozinha Satelite Complexo Suape |        720 |          2160 |   1585778.71 |      1707678.62 |    121899.91 |     7.6871 |     164
+         3 | Unidade Polo Caruaru            |        720 |          1440 |    841563.97 |       905905.25 |     64341.28 |     7.6454 |     195
+         4 | Unidade Vale Petrolina          |        720 |          2160 |   1979666.71 |      2131998.09 |    152331.38 |     7.6948 |     169
+         5 | Refeitorio Industrial Vitoria   |        720 |          1440 |    629935.31 |       678821.51 |     48886.20 |     7.7605 |     212
+(5 rows)
+
+=== 6. RECONCILIACAO COM CURVA ABC ===
+           insumo            | valor_cmv  | valor_abc  | diferenca | status 
+-----------------------------+------------+------------+-----------+--------
+ Peito de Frango Sem Osso    | 1011041.37 | 1011041.37 |      0.00 | OK
+ Alcatra Fatiada p/ Bife     | 1010601.24 | 1010601.24 |      0.00 | OK
+ Coxa e Sobrecoxa Desossada  | 1010300.13 | 1010300.13 |      0.00 | OK
+ Acem Bovino em Cubos        | 1010074.09 | 1010074.09 |      0.00 | OK
+ File de Tilapia Fresco      | 1006138.54 | 1006138.54 |      0.00 | OK
+ Lombo Suino Fatiado         | 1003070.16 | 1003070.16 |      0.00 | OK
+ Batata Inglesa Lisa         |  257787.64 |  257787.64 |      0.00 | OK
+ Feijao Carioca Selecionado  |  257639.90 |  257639.90 |      0.00 | OK
+ Mandioca Manteiga Macaxeira |  256926.97 |  256926.97 |      0.00 | OK
+ Arroz Parboilizado Tipo 1   |  255565.62 |  255565.62 |      0.00 | OK
+ Tomate Longa Vida           |  255378.85 |  255378.85 |      0.00 | OK
+ Abobora Jacarezinho         |  253146.35 |  253146.35 |      0.00 | OK
+(12 rows)
+
+=== 7. TESTE INDEPENDENTE POR GRAO CONTRA SILVER V2 ===
+SELECT 0
+ divergencias_por_grao 
+-----------------------
+                     0
+(1 row)
+
+=== 8. TESTES AUTOMATIZADOS DE ACEITE ===
+SELECT 15
+                 teste                 | status 
+---------------------------------------+--------
+ 01 - Contagem de grupos               | OK
+ 02 - Preservacao das linhas de origem | OK
+ 03 - Cinco filiais                    | OK
+ 04 - Doze insumos                     | OK
+ 05 - CMV orcado reconciliado          | OK
+ 06 - CMV realizado reconciliado       | OK
+ 07 - Desvio financeiro reconciliado   | OK
+ 08 - Quantidade real reconciliada     | OK
+ 09 - Grao unico                       | OK
+ 10 - Formula do desvio em reais       | OK
+ 11 - Formula percentual               | OK
+ 12 - Regra de alerta acima de 10%     | OK
+ 13 - Reconciliacao por insumo com ABC | OK
+ 14 - Reconciliacao integral por grao  | OK
+ 15 - Tratamento sem base comparavel   | OK
+(15 rows)
+
+ total_testes | aprovados | falhas 
+--------------+-----------+--------
+           15 |        15 |      0
+(1 row)
+
+=== 9. BLOQUEAR COMMIT SE HOUVER FALHAS ===
+DO
+COMMIT
+[OK] vw_cmv_desvio instalada.
+[OK] Quinze testes automatizados aprovados.
+[OK] Reconciliacao com Silver v2 e Curva ABC concluida.
+ registros | realizado_reais | desvio_reais 
+-----------+-----------------+--------------
+      3600 |      7587670.86 |    542417.39
+(1 row)
+

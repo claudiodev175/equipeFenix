@@ -1,0 +1,22 @@
+Output format is unaligned.
+schema|analytics
+schema|bronze
+schema|silver
+view|analytics.vw_ind01_sobra_limpa
+view|analytics.vw_ind02_resto_ingesta
+view|analytics.vw_ind02_resto_ingesta_turno
+view|analytics.vw_ind03_custo_desperdicio
+view|analytics.vw_ind04_abc_desvio_cmv
+view|analytics.vw_ind05_iafc
+view|analytics.vw_ind06_perda_proteina
+view|analytics.vw_pax_turno
+tabela|bronze.consumo_cmv|20|c8408d4532f8d1c1d798c21860020e30
+tabela|bronze.desperdicio_rdc216|30|f33e03d786f951d04660551b5ec44f48
+tabela|bronze.filiais_pe|5|7fb137e7c3e8f75bf386a6407fe5a1ec
+tabela|bronze.processamento_proteinas|18|2ec022d7ca894dcfcbd7da937073bc5a
+tabela|bronze.requisicoes_compras|18|10202f6e9a0e86f1a1b9b84ccab29de1
+tabela|silver.gastrocore_consumo_cmv_silver|20|0788bb8e516702eac076df5059e1fe4f
+tabela|silver.gastrocore_desperdicio_rdc216_silver|30|77a5f817b687cfd5bb805980a0d40f58
+tabela|silver.gastrocore_filiais_pe_silver|5|44769fe04a1ef6a64d79bd553da7d9a4
+tabela|silver.gastrocore_processamento_proteinas_silver|18|1581349444331dc8b87648d23aaa84ad
+tabela|silver.gastrocore_requisicoes_compras_silver|18|da48b4997da56a07bb12e1ab7cb40538

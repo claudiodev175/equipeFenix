@@ -1,0 +1,105 @@
+BEGIN
+SET
+SET
+=== 1. PROTECAO CONTRA SOBRESCRITA ===
+DO
+=== 2. INSTALAR DIM_UNIDADE ===
+SELECT 5
+ALTER TABLE
+=== 3. INSTALAR DIM_TEMPO ===
+SELECT 180
+ALTER TABLE
+=== 4. INSTALAR FATO_CMV ===
+SELECT 3600
+ALTER TABLE
+=== 5. INSTALAR FATO_DESPERDICIO ===
+SELECT 4860
+ALTER TABLE
+=== 6. INSTALAR FATO_TERMOMETRIA ===
+SELECT 4140
+ALTER TABLE
+=== 7. REGISTRAR METADADOS DAS ESTRUTURAS ===
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+=== 8. CRIAR INDICES DE RELACIONAMENTO ===
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+=== 9. VALIDACAO DAS CONTAGENS ===
+      objeto      | registros 
+------------------+-----------
+ dim_unidade      |         5
+ dim_tempo        |       180
+ fato_cmv         |      3600
+ fato_desperdicio |      4860
+ fato_termometria |      4140
+(5 rows)
+
+DO
+=== 10. RECONCILIACAO OBRIGATORIA ===
+SELECT 8
+          indicador           |   silver   |    gold    | referencia_aprovada | diferenca | status 
+------------------------------+------------+------------+---------------------+-----------+--------
+ CMV - linhas origem          |       8640 |       8640 |                8640 |         0 | OK
+ CMV - orcado R$              | 7045253.47 | 7045253.47 |          7045253.47 |      0.00 | OK
+ CMV - realizado R$           | 7587670.86 | 7587670.86 |          7587670.86 |      0.00 | OK
+ CMV - quantidade real KG     |   466247.7 |   466247.7 |            466247.7 |       0.0 | OK
+ Desperdicio - registros      |       4860 |       4860 |                4860 |         0 | OK
+ Desperdicio - peso KG        |    77598.1 |    77598.1 |             77598.1 |       0.0 | OK
+ Desperdicio - custo bruto R$ |  356806.10 |  356806.10 |           356806.10 |      0.00 | OK
+ Termometria - afericoes      |       4140 |       4140 |                4140 |         0 | OK
+(8 rows)
+
+DO
+=== 11. VERIFICAR CHAVES E RESTRICOES ===
+           tabela           |            restricao             |    tipo     | validada 
+----------------------------+----------------------------------+-------------+----------
+ analytics.dim_unidade      | dim_unidade_pkey                 | PRIMARY KEY | t
+ analytics.dim_unidade      | dim_unidade_id_filial_key        | UNIQUE      | t
+ analytics.dim_tempo        | dim_tempo_pkey                   | PRIMARY KEY | t
+ analytics.dim_tempo        | dim_tempo_data_key               | UNIQUE      | t
+ analytics.fato_cmv         | fato_cmv_linhas_origem_check     | CHECK       | t
+ analytics.fato_cmv         | fato_cmv_tempo_sk_fkey           | FOREIGN KEY | t
+ analytics.fato_cmv         | fato_cmv_unidade_sk_fkey         | FOREIGN KEY | t
+ analytics.fato_cmv         | fato_cmv_pkey                    | PRIMARY KEY | t
+ analytics.fato_desperdicio | fato_desperdicio_tempo_sk_fkey   | FOREIGN KEY | t
+ analytics.fato_desperdicio | fato_desperdicio_unidade_sk_fkey | FOREIGN KEY | t
+ analytics.fato_desperdicio | fato_desperdicio_pkey            | PRIMARY KEY | t
+ analytics.fato_termometria | fato_termometria_tempo_sk_fkey   | FOREIGN KEY | t
+ analytics.fato_termometria | fato_termometria_unidade_sk_fkey | FOREIGN KEY | t
+ analytics.fato_termometria | fato_termometria_pkey            | PRIMARY KEY | t
+(14 rows)
+
+=== 12. PRESERVACAO DAS SEIS VIEWS V2 ===
+            objeto             | registros 
+-------------------------------+-----------
+ vw_curva_abc                  |        12
+ vw_curva_abc_divergencias     |         3
+ vw_depara_insumos             |        12
+ vw_estoque_utilizavel         |       130
+ vw_previsao_sazonal           |       420
+ vw_previsao_estoque_integrada |       420
+(6 rows)
+
+DO
+=== 13. CONFIRMAR INSTALACAO GOLD V2 ===
+COMMIT
+[OK] Cinco estruturas Gold v2 instaladas.
+[OK] Oito reconciliacoes aprovadas.
+[OK] Seis views do Pacote 03 preservadas.
+    table_name    | table_type 
+------------------+------------
+ dim_tempo        | BASE TABLE
+ dim_unidade      | BASE TABLE
+ fato_cmv         | BASE TABLE
+ fato_desperdicio | BASE TABLE
+ fato_termometria | BASE TABLE
+(5 rows)
+

@@ -1,0 +1,12 @@
+         tabela          |            impressao             
+-------------------------+----------------------------------
+ cardapios_faturamento   | 232fbcae01c2e08126fd5c0d3783b9b3
+ consumo_cmv             | c6f5ed632046e11a56afe7dd22b6b674
+ desperdicio_rdc216      | 61c6860b4ba84b7a5157fc3a8e684815
+ estoque_lotes           | f73a02e3b616cc2c38904d9103b4581a
+ filiais_pe              | 9524670e04f5cc51b90a7b4706a2a72d
+ processamento_proteinas | 2f1bf45cecd500ef3b68d78bb080c88e
+ requisicoes_compras     | 4194f89d1416843a91d12e9644e4786a
+ termometria_rdc216      | 02b67654bb3b0c28565875e0ff8beb0c
+(8 rows)
+

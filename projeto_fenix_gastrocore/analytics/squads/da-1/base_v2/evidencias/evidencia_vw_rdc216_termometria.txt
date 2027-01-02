@@ -1,0 +1,104 @@
+BEGIN
+SET
+SET
+=== 1. VALIDACAO DOS PRE-REQUISITOS ===
+DO
+=== 2. CRIAR VIEW TERMOMETRIA V2 ===
+CREATE VIEW
+=== 3. DOCUMENTAR REGRAS E LIMITACOES ===
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+=== 4. RESULTADO GLOBAL ===
+ total_afericoes | elegiveis | conformes | nao_conformes | sem_avaliacao | conformidade_pct | comparaveis | divergencias_origem 
+-----------------+-----------+-----------+---------------+---------------+------------------+-------------+---------------------
+            4140 |      4121 |      3982 |           139 |            19 |          96.6270 |        4121 |                   2
+(1 row)
+
+=== 5. CONFORMIDADE POR FILIAL ===
+ id_filial |           nome_filial           | total | elegiveis | conformes | nao_conformes | sem_avaliacao | conformidade_pct | divergencias 
+-----------+---------------------------------+-------+-----------+-----------+---------------+---------------+------------------+--------------
+         1 | Cozinha Central Recife Antigo   |   900 |       898 |       898 |             0 |             2 |         100.0000 |            0
+         2 | Cozinha Satelite Complexo Suape |   900 |       897 |       849 |            48 |             3 |          94.6488 |            0
+         3 | Unidade Polo Caruaru            |   720 |       713 |       692 |            21 |             7 |          97.0547 |            1
+         4 | Unidade Vale Petrolina          |   720 |       716 |       694 |            22 |             4 |          96.9274 |            0
+         5 | Refeitorio Industrial Vitoria   |   900 |       897 |       849 |            48 |             3 |          94.6488 |            1
+(5 rows)
+
+=== 6. CONFORMIDADE POR EQUIPAMENTO ===
+              equipamento              | cadeia_termica | limite_celsius | houve_transporte | total | elegiveis | conformes | nao_conformes | sem_avaliacao | conformidade_pct | divergencias 
+---------------------------------------+----------------+----------------+------------------+-------+-----------+-----------+---------------+---------------+------------------+--------------
+ Balcao Termico / Banho-Maria          | quente         |           60.0 | f                |   900 |       900 |       890 |            10 |             0 |          98.8889 |            0
+ Caldeirao / Coccao Central            | quente         |           60.0 | f                |   900 |       899 |       888 |            11 |             1 |          98.7764 |            1
+ Camara Fria 01 (Proteinas)            | frio           |            4.0 | f                |   900 |       884 |       872 |            12 |            16 |          98.6425 |            1
+ Camara Fria 02 (Hortifruti & Lacteos) | frio           |            5.0 | f                |   900 |       900 |       889 |            11 |             0 |          98.7778 |            0
+ Expedicao Hot Box Transportada        | quente         |           65.0 | f                |   180 |       179 |       179 |             0 |             1 |         100.0000 |            0
+ Expedicao Hot Box Transportada        | quente         |           65.0 | t                |   360 |       359 |       264 |            95 |             1 |          73.5376 |            0
+(6 rows)
+
+=== 7. REGISTROS SEGREGADOS ===
+   status_avaliacao   | registros 
+----------------------+-----------
+ AVALIAVEL_PROVISORIO |      4121
+ TEMPERATURA_AUSENTE  |         3
+ TEMPERATURA_ZERO_P01 |        16
+(3 rows)
+
+=== 8. DIVERGENCIAS COM A CLASSIFICACAO DE ORIGEM ===
+ id_registro_origem | id_filial | data_registro | turno  |        equipamento         | temperatura_celsius | limite_referencia | conformidade_origem | conformidade_recalculada | status_comparacao 
+--------------------+-----------+---------------+--------+----------------------------+---------------------+-------------------+---------------------+--------------------------+-------------------
+               2151 |         3 | 2026-09-19    | Almoco | Caldeirao / Coccao Central |               -45.0 | >= 60.0 C         | t                   | f                        | DIVERGENTE
+               3541 |         5 | 2026-11-18    | Almoco | Camara Fria 01 (Proteinas) |               999.0 | <= 4.0 C          | t                   | f                        | DIVERGENTE
+(2 rows)
+
+=== 9. RECONCILIACAO INTEGRAL COM SILVER V2 ===
+SELECT 0
+ divergencias_silver_gold 
+--------------------------
+                        0
+(1 row)
+
+=== 10. VALIDACAO POR EQUIPAMENTO FILIAL E DIA ===
+SELECT 4140
+ grupos_diarios | total | elegiveis | conformes | nao_conformes | sem_avaliacao | conformidade_pct 
+----------------+-------+-----------+-----------+---------------+---------------+------------------
+           4140 |  4140 |      4121 |      3982 |           139 |            19 |          96.6270
+(1 row)
+
+=== 11. TESTES AUTOMATIZADOS ===
+SELECT 15
+                    teste                     | status 
+----------------------------------------------+--------
+ 01 - Total de afericoes                      | OK
+ 02 - Cinco filiais                           | OK
+ 03 - Identificador unico                     | OK
+ 04 - Reconciliacao integral com Silver       | OK
+ 05 - Quinze mais uma temperaturas zero       | OK
+ 06 - Tres temperaturas ausentes              | OK
+ 07 - Zeros segregados da conformidade        | OK
+ 08 - Nulos segregados da conformidade        | OK
+ 09 - Elegibilidade da base auditada          | OK
+ 10 - Particao das afericoes                  | OK
+ 11 - Recalculo dos limites registrados       | OK
+ 12 - Divergencias corretamente identificadas | OK
+ 13 - Denominador da conformidade             | OK
+ 14 - Consolidacao diaria preserva total      | OK
+ 15 - Consolidacao diaria preserva conformes  | OK
+(15 rows)
+
+ total_testes | aprovados | falhas 
+--------------+-----------+--------
+           15 |        15 |      0
+(1 row)
+
+=== 12. BLOQUEAR COMMIT SE HOUVER FALHAS ===
+DO
+COMMIT
+[OK] vw_rdc216_termometria instalada.
+[OK] Quinze testes automatizados aprovados.
+ afericoes | elegiveis | conformes | nao_conformes | sem_avaliacao | divergencias 
+-----------+-----------+-----------+---------------+---------------+--------------
+      4140 |      4121 |      3982 |           139 |            19 |            2
+(1 row)
+

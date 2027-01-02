@@ -1,0 +1,89 @@
+BEGIN
+SET
+SET
+=== 1. VALIDAR PRE-REQUISITOS ===
+DO
+=== 2. CRIAR VIEW DESPERDICIO V2 ===
+CREATE VIEW
+=== 3. DOCUMENTAR REGRAS ANALITICAS ===
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+=== 4. RESULTADO GLOBAL ===
+ grupos | registros_origem | desperdicio_bruto_kg | custo_bruto_reais | custo_valorado_reais | resto_elegivel_kg | pax_servido | resto_g_pax | sobra_elegivel_kg | pax_produzido | sobra_g_pax 
+--------+------------------+----------------------+-------------------+----------------------+-------------------+-------------+-------------+-------------------+---------------+-------------
+   4858 |             4860 |              77598.1 |         356806.10 |            356806.10 |           45578.6 |     1342143 |     33.9596 |           21383.1 |       1394230 |     15.3369
+(1 row)
+
+=== 5. RESULTADO POR TIPO DE DESCARTE ===
+         tipo_descarte          | registros | peso_kg | custo_bruto_reais | custo_valorado_reais | grupos_elegiveis | grupos_segregados 
+--------------------------------+-----------+---------+-------------------+----------------------+------------------+-------------------
+ Perda em Pre-Preparo (Aparas)  |       540 | 10484.6 |          57665.30 |             57665.30 |                0 |                 0
+ Resto Ingesta (Descarte Prato) |      2160 | 45735.4 |              0.00 |                      |             2152 |                 6
+ Sobra Limpa (Nao Distribuida)  |      2160 | 21378.1 |         299140.80 |            299140.80 |             2158 |                 2
+(3 rows)
+
+=== 6. INDICADORES POR FILIAL ===
+ id_filial |           nome_filial           | desperdicio_bruto_kg | custo_valorado_reais | resto_g_pax | sobra_g_pax 
+-----------+---------------------------------+----------------------+----------------------+-------------+-------------
+         1 | Cozinha Central Recife Antigo   |              25948.3 |            123660.55 |     33.2098 |     15.5218
+         2 | Cozinha Satelite Complexo Suape |              16161.8 |             69606.60 |     35.5632 |     15.2886
+         3 | Unidade Polo Caruaru            |              11849.3 |             55229.55 |     33.1564 |     14.9640
+         4 | Unidade Vale Petrolina          |              17374.0 |             80565.60 |     33.8768 |     15.4318
+         5 | Refeitorio Industrial Vitoria   |               6264.7 |             27743.80 |     33.8720 |     15.1879
+(5 rows)
+
+=== 7. REGISTROS E TURNOS SINALIZADOS ===
+ id_filial | data_registro | turno  |         tipo_descarte          | peso_kg | status_indicador | status_cobertura_turno 
+-----------+---------------+--------+--------------------------------+---------+------------------+------------------------
+         3 | 2026-06-21    | Jantar | Sobra Limpa (Nao Distribuida)  |    -1.3 | PESO_INVALIDO    | PAR_PRESENTE
+         4 | 2026-06-23    | Almoco | Resto Ingesta (Descarte Prato) |    46.5 | PAX_INVALIDO     | PAR_PRESENTE
+         4 | 2026-06-23    | Jantar | Sobra Limpa (Nao Distribuida)  |     7.7 | ELEGIVEL         | SEM_PAR_SOBRA_RESTO
+         1 | 2026-06-27    | Almoco | Resto Ingesta (Descarte Prato) |    77.7 | PAX_INVALIDO     | PAR_PRESENTE
+         4 | 2026-07-12    | Ceia   | Sobra Limpa (Nao Distribuida)  |     5.1 | ELEGIVEL         | SEM_PAR_SOBRA_RESTO
+         4 | 2026-07-12    | Jantar | Resto Ingesta (Descarte Prato) |    26.5 | PAX_INVALIDO     | PAR_PRESENTE
+         1 | 2026-07-18    | Almoco | Resto Ingesta (Descarte Prato) |   -20.5 | PESO_INVALIDO    | PAR_PRESENTE
+         2 | 2026-07-28    | Jantar | Resto Ingesta (Descarte Prato) |    20.9 | PAX_INVALIDO     | PAR_PRESENTE
+         5 | 2026-09-03    | Ceia   | Sobra Limpa (Nao Distribuida)  |    -3.7 | PESO_INVALIDO    | PAR_PRESENTE
+         3 | 2026-09-20    | Almoco | Resto Ingesta (Descarte Prato) |     5.7 | PAX_INVALIDO     | PAR_PRESENTE
+(10 rows)
+
+=== 8. TESTE INDEPENDENTE POR GRAO ===
+SELECT 0
+=== 9. TESTE INDEPENDENTE DOS DENOMINADORES ===
+SELECT 0
+=== 10. TESTES AUTOMATIZADOS ===
+SELECT 13
+                     teste                     | status 
+-----------------------------------------------+--------
+ 01 - Registros preservados                    | OK
+ 02 - Peso bruto reconciliado                  | OK
+ 03 - Custo bruto reconciliado                 | OK
+ 04 - Resto-ingesta bruto reconciliado         | OK
+ 05 - Sobra limpa bruta reconciliada           | OK
+ 06 - Resto-ingesta sem falsa valoracao        | OK
+ 07 - Grao unico                               | OK
+ 08 - PAX sem duplicacao no mesmo indicador    | OK
+ 09 - Grupos invalidos sem indicador calculado | OK
+ 10 - Reconciliacao integral por grao          | OK
+ 11 - Denominadores reconciliados com Silver   | OK
+ 12 - Cinco filiais preservadas                | OK
+ 13 - Formula dos indicadores g/PAX            | OK
+(13 rows)
+
+ total_testes | aprovados | falhas 
+--------------+-----------+--------
+           13 |        13 |      0
+(1 row)
+
+=== 11. VALIDACAO FINAL ANTES DO COMMIT ===
+DO
+COMMIT
+[OK] vw_rdc216_desperdicio instalada.
+[OK] Treze testes automatizados aprovados.
+ grupos | registros | peso_kg | custo_valorado_reais 
+--------+-----------+---------+----------------------
+   4858 |      4860 | 77598.1 |            356806.10
+(1 row)
+

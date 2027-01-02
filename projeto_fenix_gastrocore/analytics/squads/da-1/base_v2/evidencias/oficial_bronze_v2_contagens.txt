@@ -1,0 +1,12 @@
+         tabela          | esperado | carregado | resultado 
+-------------------------+----------+-----------+-----------
+ cardapios_faturamento   |     2162 |      2162 | OK
+ consumo_cmv             |     8644 |      8644 | OK
+ desperdicio_rdc216      |     4864 |      4864 | OK
+ estoque_lotes           |      130 |       130 | OK
+ filiais_pe              |        5 |         5 | OK
+ processamento_proteinas |      438 |       438 | OK
+ requisicoes_compras     |      438 |       438 | OK
+ termometria_rdc216      |     4143 |      4143 | OK
+(8 rows)
+
